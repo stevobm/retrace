@@ -5,36 +5,26 @@ on:
     branches: [feat/i18n]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          # Native arm64 runner: native build + runs the localization tests.
-          - os: macos-26
-            arch: ""
-            run_tests: true
-          # Intel runner with a much shorter queue; cross-compiles a native
-          # arm64 app so the artifact still runs natively on Apple Silicon.
-          - os: macos-15-intel
-            arch: arm64
-            run_tests: true
-    runs-on: ${{ matrix.os }}
+    # Intel runners are far less contended than the free arm64 pool; we
+    # cross-compile a native arm64 app so it still runs natively on Apple Silicon.
+    runs-on: macos-15-intel
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build all targets
-        env:
-          ARCH: ${{ matrix.arch }}
-        run: swift build $ARCH --build-system native
+      - name: Build all targets (cross-compile to arm64)
+        run: |
+          set -o pipefail
+          swift build --arch arm64 --build-system native 2>&1 | tee "$RUNNER_TEMP/build.log" | tail -40
 
       - name: Stage Retrace Dev.app bundle
-        env:
-          ARCH: ${{ matrix.arch }}
         run: |
-          BIN_PATH="$(swift build -c debug --show-bin-path $ARCH --build-system native)"
+          BIN_PATH="$(swift build -c debug --show-bin-path --arch arm64 --build-system native)"
           STAGE="$RUNNER_TEMP/retrace-dev-stage"
           mkdir -p "$STAGE"
           python3 - "$PWD" "$BIN_PATH" "$STAGE" ".build" <<'PY'
@@ -81,15 +71,25 @@ jobs:
           install_name_tool -add_rpath @executable_path/../Frameworks "$STAGE/Retrace Dev.app/Contents/MacOS/RetraceCLI"
           codesign --force --deep --sign - "$STAGE/Retrace Dev.app"
           codesign --verify --deep "$STAGE/Retrace Dev.app"
-          cd "$STAGE" && ditto -c -k --keepParent "Retrace Dev.app" "$GITHUB_WORKSPACE/Retrace-Dev-app-${{ matrix.os }}.zip"
+          cd "$STAGE" && ditto -c -k --keepParent "Retrace Dev.app" "$GITHUB_WORKSPACE/Retrace-Dev-app-arm64.zip"
 
       - name: Upload app artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Retrace-Dev-app-${{ matrix.os }}
-          path: Retrace-Dev-app-${{ matrix.os }}.zip
+          name: Retrace-Dev-app-arm64
+          path: Retrace-Dev-app-arm64.zip
           retention-days: 90
 
-      - name: Run localization tests
-        if: matrix.run_tests
+      - name: Run localization tests (x86 host)
         run: swift test --filter LocalizationManagerTests --build-system native
+
+      - name: Record build failure to branch
+        if: failure()
+        run: |
+          cp "$RUNNER_TEMP/build.log" ci-build-error.log 2>/dev/null || echo "no build log captured" > ci-build-error.log
+          git config user.name "retrace-ci"
+          git config user.email "retrace-ci@users.noreply.github.com"
+          git add ci-build-error.log
+          git commit -m "ci: 记录构建失败日志 [skip ci]"
+          git pull --rebase origin "${{ github.ref_name }}" || true
+          git push origin "HEAD:${{ github.ref_name }}"
