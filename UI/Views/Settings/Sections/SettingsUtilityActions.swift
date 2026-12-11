@@ -629,7 +629,7 @@ extension SettingsView {
         alert.messageText = title
         alert.informativeText = message
         alert.alertStyle = type.style
-        alert.addButton(withTitle: "OK")
+        alert.addButton(withTitle: L10n.string("OK"))
         alert.runModal()
 
         switch type {
@@ -650,7 +650,7 @@ extension SettingsView {
         alert.informativeText = message
         alert.alertStyle = .warning
         alert.addButton(withTitle: primaryButton)
-        alert.addButton(withTitle: "Cancel")
+        alert.addButton(withTitle: L10n.string("Cancel"))
         return alert.runModal() == .alertFirstButtonReturn
     }
 }

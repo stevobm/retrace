@@ -64,7 +64,7 @@ struct ModernSettingsCard<Content: View>: View {
                 }
                 .frame(width: 18, height: 16, alignment: .center)
 
-                Text(title)
+                Text(title.l10nKey)
                     .font(.retraceBodyBold)
                     .foregroundColor(dangerous ? .retraceDanger : .retracePrimary)
 
@@ -159,7 +159,7 @@ struct ModernToggleRow: View {
         HStack(spacing: 16) {
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 8) {
-                    Text(title)
+                    Text(title.l10nKey)
                         .font(.retraceCalloutMedium)
                         .foregroundColor(disabled ? .retraceSecondary : .retracePrimary)
 
@@ -174,7 +174,7 @@ struct ModernToggleRow: View {
                     }
                 }
 
-                Text(subtitle)
+                Text(subtitle.l10nKey)
                     .font(.retraceCaption2)
                     .foregroundColor(.retraceSecondary)
             }
@@ -197,7 +197,7 @@ struct ModernShortcutRow: View {
 
     var body: some View {
         HStack {
-            Text(label)
+            Text(label.l10nKey)
                 .font(.retraceCalloutMedium)
                 .foregroundColor(.retracePrimary)
 
@@ -224,7 +224,7 @@ struct ModernPermissionRow: View {
 
     var body: some View {
         HStack {
-            Text(label)
+            Text(label.l10nKey)
                 .font(.retraceCalloutMedium)
                 .foregroundColor(.retracePrimary)
 
@@ -460,7 +460,7 @@ struct ModernButton: View {
                     Image(systemName: icon)
                         .font(.retraceCaptionMedium)
                 }
-                Text(title)
+                Text(title.l10nKey)
                     .font(.retraceCaptionMedium)
             }
             .foregroundColor(foregroundColor)

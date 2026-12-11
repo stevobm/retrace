@@ -196,7 +196,7 @@ final class StandaloneCommentComposerWindowController: NSObject {
                 self?.close()
             }
         )
-        let hostingController = NSHostingController(rootView: contentView)
+        let hostingController = NSHostingController(rootView: contentView.l10nRoot())
         if #available(macOS 13.0, *) {
             hostingController.sizingOptions = []
         }

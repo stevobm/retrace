@@ -33,7 +33,7 @@ enum RetraceAboutPanel {
     @MainActor
     static func makeWindow(appName: String) -> NSWindow {
         let content = makeContent(appName: appName)
-        let hostingController = NSHostingController(rootView: RetraceAboutPanelView(content: content))
+        let hostingController = NSHostingController(rootView: RetraceAboutPanelView(content: content).l10nRoot())
         let window = NSWindow(
             contentRect: NSRect(origin: .zero, size: content.windowSize),
             styleMask: [.titled, .closable],

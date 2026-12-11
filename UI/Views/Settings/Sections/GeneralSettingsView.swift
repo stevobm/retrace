@@ -18,7 +18,12 @@ extension SettingsView {
             keyboardShortcutsCard
             startupCard
             appearanceCard
+            languageCard
         }
+    }
+
+    var languageCard: some View {
+        LanguageSettingsCard(coordinator: coordinatorWrapper.coordinator)
     }
 
     // MARK: - General Cards (extracted for search)

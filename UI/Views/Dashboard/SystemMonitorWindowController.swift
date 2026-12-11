@@ -102,7 +102,7 @@ public class SystemMonitorWindowController: NSObject {
 
     private func createWindow(coordinator: AppCoordinator) -> NSWindow {
         let content = SystemMonitorView(coordinator: coordinator)
-        let hostingController = NSHostingController(rootView: content)
+        let hostingController = NSHostingController(rootView: content.l10nRoot())
 
         let window = NSWindow(contentViewController: hostingController)
 

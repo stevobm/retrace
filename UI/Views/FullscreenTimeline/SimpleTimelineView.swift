@@ -5252,7 +5252,7 @@ class ZoomedSelectionView: NSView {
     override func rightMouseDown(with event: NSEvent) {
         let menu = NSMenu()
 
-        let copyItem = NSMenuItem(title: "Copy Image", action: #selector(copyImageAction), keyEquivalent: "")
+        let copyItem = NSMenuItem(title: L10n.string("Copy Image"), action: #selector(copyImageAction), keyEquivalent: "")
         copyItem.target = self
         menu.addItem(copyItem)
 
@@ -8216,7 +8216,7 @@ struct RightClickOverlay: ViewModifier {
                     target.onCopyHyperlink = monitorState.onCopyHyperlink
 
                     let menu = NSMenu()
-                    let copyItem = NSMenuItem(title: "Copy Link", action: #selector(HyperlinkMenuTarget.copyLinkAction(_:)), keyEquivalent: "")
+                    let copyItem = NSMenuItem(title: L10n.string("Copy Link"), action: #selector(HyperlinkMenuTarget.copyLinkAction(_:)), keyEquivalent: "")
                     copyItem.target = target
                     menu.addItem(copyItem)
                     NSMenu.popUpContextMenu(menu, with: event, for: contentView)

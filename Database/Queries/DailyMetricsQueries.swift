@@ -68,6 +68,7 @@ public enum DailyMetricsQueries {
         case semanticSearchToggled = "semantic_search_toggled"  // metadata: "on", "off", "images_on" or "images_off"
         case semanticIndexRemoved = "semantic_index_removed"  // metadata: "succeeded" or "failed"
         case semanticModelDownload = "semantic_model_download"  // metadata: "<text|imageEncoder>_<succeeded|failed|cancelled>"
+        case languageChanged = "language_settings_changed" // metadata: JSON {to: system|en|zh-Hans}
         case arrowKeyNavigation = "arrow_key_navigation"  // metadata: "left" or "right"
         case shiftDragZoomRegion = "shift_drag_zoom_region"  // metadata: JSON {region, screenSize}
         case shiftDragTextCopy = "shift_drag_text_copy"  // metadata: copied text

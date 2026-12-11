@@ -2045,6 +2045,7 @@ public class TimelineWindowController: NSObject {
             }
         )
         .environmentObject(coordinatorWrapper)
+        .l10nRoot()
 
         let hostingView = FirstMouseHostingView(rootView: timelineView)
         hostingView.frame = window.contentView?.bounds ?? .zero

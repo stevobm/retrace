@@ -22,6 +22,7 @@ public class MenuBarManager: ObservableObject {
     private let coordinator: AppCoordinator
     private let onboardingManager: OnboardingManager
     private var refreshTimer: DispatchSourceTimer?
+    private var languageObserver: NSObjectProtocol?
     private var autoResumeCountdownTimer: Timer?
     private weak var autoResumeStatusItem: NSMenuItem?
 
@@ -187,6 +188,17 @@ public class MenuBarManager: ObservableObject {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         Log.debug("[MenuBarLifecycle] status item created", category: .ui)
         Log.info("[GhostAppCheck] MenuBarManager.setup created status item \(ghostAppDebugSummary)", category: .ui)
+
+        // Rebuild the status menu when the in-app language override changes.
+        languageObserver = NotificationCenter.default.addObserver(
+            forName: LocalizationManager.languageDidChangeNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in
+                self?.setupMenu()
+            }
+        }
 
         if statusItem?.button != nil {
             // Start with icon showing current recording state
@@ -1083,9 +1095,9 @@ public class MenuBarManager: ObservableObject {
         let seconds = remainingSeconds % 60
 
         if hours > 0 {
-            return String(format: "Resumes in %d:%02d:%02d", hours, minutes, seconds)
+            return L10n.format("Resumes in %d:%02d:%02d", hours, minutes, seconds)
         }
-        return String(format: "Resumes in %02d:%02d", minutes, seconds)
+        return L10n.format("Resumes in %02d:%02d", minutes, seconds)
     }
 
     private func makeRecordingControlItems() -> [NSMenuItem] {
@@ -1096,17 +1108,17 @@ public class MenuBarManager: ObservableObject {
         var items: [NSMenuItem] = [recordingToggleItem]
 
         if isRecording {
-            let pauseFor5Item = NSMenuItem(title: "Pause for 5 Minutes", action: #selector(pauseFor5Minutes), keyEquivalent: "")
+            let pauseFor5Item = NSMenuItem(title: L10n.string("Pause for 5 Minutes"), action: #selector(pauseFor5Minutes), keyEquivalent: "")
             pauseFor5Item.image = NSImage(systemSymbolName: "timer", accessibilityDescription: nil)
             pauseFor5Item.target = self
             items.append(pauseFor5Item)
 
-            let pauseFor30Item = NSMenuItem(title: "Pause for 30 Minutes", action: #selector(pauseFor30Minutes), keyEquivalent: "")
+            let pauseFor30Item = NSMenuItem(title: L10n.string("Pause for 30 Minutes"), action: #selector(pauseFor30Minutes), keyEquivalent: "")
             pauseFor30Item.image = NSImage(systemSymbolName: "timer", accessibilityDescription: nil)
             pauseFor30Item.target = self
             items.append(pauseFor30Item)
 
-            let pauseFor60Item = NSMenuItem(title: "Pause for 60 Minutes", action: #selector(pauseFor60Minutes), keyEquivalent: "")
+            let pauseFor60Item = NSMenuItem(title: L10n.string("Pause for 60 Minutes"), action: #selector(pauseFor60Minutes), keyEquivalent: "")
             pauseFor60Item.image = NSImage(systemSymbolName: "timer", accessibilityDescription: nil)
             pauseFor60Item.target = self
             items.append(pauseFor60Item)
@@ -1575,9 +1587,9 @@ public class MenuBarManager: ObservableObject {
 
                     let failureAlert = NSAlert()
                     failureAlert.alertStyle = .informational
-                    failureAlert.messageText = "Couldn’t Disable Face Blur"
-                    failureAlert.informativeText = "Retrace could not apply the per-call consent override. Try again while the call is active."
-                    failureAlert.addButton(withTitle: "OK")
+                    failureAlert.messageText = L10n.string("Couldn’t Disable Face Blur")
+                    failureAlert.informativeText = L10n.string("Retrace could not apply the per-call consent override. Try again while the call is active.")
+                    failureAlert.addButton(withTitle: L10n.string("OK"))
                     failureAlert.runModal()
                 }
             }
@@ -1632,7 +1644,7 @@ public class MenuBarManager: ObservableObject {
         panel.onEscape = {
             closePanel(false)
         }
-        let hostingController = NSHostingController(rootView: rootView)
+        let hostingController = NSHostingController(rootView: rootView.l10nRoot())
         hostingController.view.wantsLayer = true
         hostingController.view.layer?.backgroundColor = NSColor.clear.cgColor
         if #available(macOS 10.15, *) {
@@ -1835,14 +1847,14 @@ public class MenuBarManager: ObservableObject {
         monitor: PrimaryAction
     ) {
         (
-            timeline: (title: "Open Timeline", imageSystemName: "clock.arrow.circlepath"),
-            search: (title: "Search Screen History", imageSystemName: "magnifyingglass"),
+            timeline: (title: L10n.string("Open Timeline"), imageSystemName: "clock.arrow.circlepath"),
+            search: (title: L10n.string("Search Screen History"), imageSystemName: "magnifyingglass"),
             dashboard: (
-                title: isDashboardFrontAndCenter ? "Hide Dashboard" : "Open Dashboard",
+                title: isDashboardFrontAndCenter ? L10n.string("Hide Dashboard") : L10n.string("Open Dashboard"),
                 imageSystemName: "rectangle.3.group"
             ),
             monitor: (
-                title: isSystemMonitorFrontAndCenter ? "Hide System Monitor" : "Open System Monitor",
+                title: isSystemMonitorFrontAndCenter ? L10n.string("Hide System Monitor") : L10n.string("Open System Monitor"),
                 imageSystemName: "waveform.path.ecg"
             )
         )

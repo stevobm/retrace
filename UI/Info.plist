@@ -14,6 +14,15 @@
     <string>$(MARKETING_VERSION)</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
+
+    <!-- Shipped interface localizations -->
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleLocalizations</key>
+    <array>
+        <string>en</string>
+        <string>zh-Hans</string>
+    </array>
     <key>RetraceVersion</key>
     <string>$(MARKETING_VERSION)</string>
     <key>RetraceBuildNumber</key>

@@ -227,6 +227,7 @@ struct RetraceApp: App {
         // Windows are managed manually via window controllers.
         Settings {
             NativeSettingsRouteView()
+                .l10nRoot()
         }
         .commands {
             CommandGroup(replacing: .appSettings) {
@@ -260,6 +261,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     var menuBarManager: MenuBarManager?
     private var coordinatorWrapper: AppCoordinatorWrapper?
+    private var languageObserver: NSObjectProtocol?
     private var sleepWakeObservers: [NSObjectProtocol] = []
     private var powerSourceRunLoopSource: CFRunLoopSource?
     private var powerSettingsApplyTask: Task<Void, Never>?
@@ -352,12 +354,27 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func beginPostSingleInstanceLaunchSetup() {
         TextInputContextMenuAutofillFilter.install()
+        setupLanguageChangeObserver()
         setupExternalDashboardRevealObserver()
         setupCLIImageExportObserver()
         setupGhostAppLoggingObservers()
         installMainMenuIfNeeded(force: true)
         applyDockIconVisibilityPreference()
         finishApplicationLaunch()
+    }
+
+    /// Rebuilds AppKit menus when the in-app language override changes. SwiftUI
+    /// windows switch through the locale environment; menus need an explicit rebuild.
+    private func setupLanguageChangeObserver() {
+        languageObserver = NotificationCenter.default.addObserver(
+            forName: LocalizationManager.languageDidChangeNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in
+                self?.installMainMenuIfNeeded(force: true)
+            }
+        }
     }
 
     private func finishApplicationLaunch() {
@@ -414,8 +431,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         if force || Self.mainMenuNeedsInstallation(existingMenu: NSApp.mainMenu, expectedTopLevelTitles: Self.topLevelMenuTitles(in: menu)) {
             NSApp.mainMenu = menu
-            NSApp.windowsMenu = menu.item(withTitle: "Window")?.submenu
-            NSApp.helpMenu = menu.item(withTitle: "Help")?.submenu
+            NSApp.windowsMenu = menu.item(withTitle: L10n.string("Window"))?.submenu
+            NSApp.helpMenu = menu.item(withTitle: L10n.string("Help"))?.submenu
         }
     }
 
@@ -473,15 +490,15 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         target.populateMainAppMenu(appMenu, appName: appName)
         mainMenu.addItem(makeTopLevelMenu(appName, submenu: appMenu))
 
-        let recordingMenu = NSMenu(title: "Recording")
+        let recordingMenu = NSMenu(title: L10n.string("Recording"))
         recordingMenu.delegate = target
         target.populateMainMenuRecording(recordingMenu)
-        mainMenu.addItem(makeTopLevelMenu("Recording", submenu: recordingMenu))
+        mainMenu.addItem(makeTopLevelMenu(L10n.string("Recording"), submenu: recordingMenu))
 
-        let windowMenu = NSMenu(title: "Window")
+        let windowMenu = NSMenu(title: L10n.string("Window"))
         windowMenu.addItem(
             makeMenuItem(
-                "Minimize",
+                L10n.string("Minimize"),
                 action: #selector(NSWindow.performMiniaturize(_:)),
                 keyEquivalent: "m",
                 modifiers: [.command],
@@ -490,7 +507,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         )
         windowMenu.addItem(
             makeMenuItem(
-                "Zoom",
+                L10n.string("Zoom"),
                 action: #selector(NSWindow.performZoom(_:)),
                 target: nil
             )
@@ -498,17 +515,17 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         windowMenu.addItem(.separator())
         windowMenu.addItem(
             makeMenuItem(
-                "Bring All to Front",
+                L10n.string("Bring All to Front"),
                 action: #selector(NSApplication.arrangeInFront(_:)),
                 target: nil
             )
         )
-        mainMenu.addItem(makeTopLevelMenu("Window", submenu: windowMenu))
+        mainMenu.addItem(makeTopLevelMenu(L10n.string("Window"), submenu: windowMenu))
 
-        let helpMenu = NSMenu(title: "Help")
+        let helpMenu = NSMenu(title: L10n.string("Help"))
         helpMenu.addItem(
             makeMenuItem(
-                "Get Help...",
+                L10n.string("Get Help..."),
                 action: #selector(AppDelegate.handleMainMenuOpenFeedback),
                 keyEquivalent: "h",
                 modifiers: [.command, .shift],
@@ -517,12 +534,12 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         )
         helpMenu.addItem(
             makeMenuItem(
-                "Changelog",
+                L10n.string("Changelog"),
                 action: #selector(AppDelegate.handleMainMenuOpenChangelog),
                 systemImageName: "text.book.closed"
             )
         )
-        mainMenu.addItem(makeTopLevelMenu("Help", submenu: helpMenu))
+        mainMenu.addItem(makeTopLevelMenu(L10n.string("Help"), submenu: helpMenu))
 
         return mainMenu
     }
@@ -531,7 +548,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         switch menu.title {
         case Self.applicationMenuTitle():
             populateMainAppMenu(menu, appName: Self.applicationMenuTitle())
-        case "Recording":
+        case L10n.string("Recording"):
             populateMainMenuRecording(menu)
         default:
             break
@@ -551,7 +568,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         menu.addItem(
             makeMainMenuItem(
-                "About \(appName)",
+                L10n.format("About %@", appName),
                 action: #selector(handleMainMenuOpenAbout),
                 systemImageName: "info.circle"
             )
@@ -559,7 +576,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(.separator())
         menu.addItem(
             makeMainMenuItem(
-                "Settings...",
+                L10n.string("Settings..."),
                 action: #selector(handleMainMenuOpenSettings),
                 keyEquivalent: ",",
                 modifiers: [.command],
@@ -567,7 +584,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             )
         )
         let checkForUpdatesItem = makeMainMenuItem(
-            UpdaterManager.shared.isCheckingForUpdates ? "Checking for Updates..." : "Check for Updates...",
+            UpdaterManager.shared.isCheckingForUpdates ? L10n.string("Checking for Updates...") : L10n.string("Check for Updates..."),
             action: #selector(handleMainMenuCheckForUpdates),
             systemImageName: "arrow.down.circle"
         )
@@ -576,14 +593,14 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(.separator())
         menu.addItem(
             makeMainMenuItem(
-                TimelineWindowController.shared.isVisible ? "Hide Timeline" : "Show Timeline",
+                TimelineWindowController.shared.isVisible ? L10n.string("Hide Timeline") : L10n.string("Show Timeline"),
                 action: #selector(handleMainMenuToggleTimeline),
                 systemImageName: "clock.arrow.circlepath"
             )
         )
         menu.addItem(
             makeMainMenuItem(
-                "Search Screen History",
+                L10n.string("Search Screen History"),
                 action: #selector(handleMainMenuOpenSearch),
                 systemImageName: "magnifyingglass"
             )
@@ -591,7 +608,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(.separator())
         menu.addItem(
             makeMainMenuItem(
-                LaunchMenuRouting.dashboardIsFrontAndCenter() ? "Hide Dashboard" : "Show Dashboard",
+                LaunchMenuRouting.dashboardIsFrontAndCenter() ? L10n.string("Hide Dashboard") : L10n.string("Show Dashboard"),
                 action: #selector(handleMainMenuToggleDashboard),
                 shortcut: dashboardShortcut,
                 systemImageName: "rectangle.3.group"
@@ -599,7 +616,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         )
         menu.addItem(
             makeMainMenuItem(
-                LaunchMenuRouting.systemMonitorIsFrontAndCenter() ? "Hide System Monitor" : "Show System Monitor",
+                LaunchMenuRouting.systemMonitorIsFrontAndCenter() ? L10n.string("Hide System Monitor") : L10n.string("Show System Monitor"),
                 action: #selector(handleMainMenuToggleSystemMonitor),
                 shortcut: systemMonitorShortcut,
                 systemImageName: "waveform.path.ecg"
@@ -608,7 +625,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(.separator())
         menu.addItem(
             makeMainMenuItem(
-                "Quit \(appName)",
+                L10n.format("Quit %@", appName),
                 action: #selector(handleMainMenuQuit),
                 keyEquivalent: "q",
                 modifiers: [.command],
@@ -627,21 +644,21 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if recordingIsRunning {
             menu.addItem(
                 makeMainMenuItem(
-                    "Pause for 5 Minutes",
+                    L10n.string("Pause for 5 Minutes"),
                     action: #selector(handleMainMenuPauseRecordingFor5Minutes),
                     systemImageName: "timer"
                 )
             )
             menu.addItem(
                 makeMainMenuItem(
-                    "Pause for 30 Minutes",
+                    L10n.string("Pause for 30 Minutes"),
                     action: #selector(handleMainMenuPauseRecordingFor30Minutes),
                     systemImageName: "timer"
                 )
             )
             menu.addItem(
                 makeMainMenuItem(
-                    "Pause for 60 Minutes",
+                    L10n.string("Pause for 60 Minutes"),
                     action: #selector(handleMainMenuPauseRecordingFor60Minutes),
                     systemImageName: "timer"
                 )
@@ -649,7 +666,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             menu.addItem(.separator())
             menu.addItem(
                 makeMainMenuItem(
-                    "Stop Recording",
+                    L10n.string("Stop Recording"),
                     action: #selector(handleMainMenuStopRecording),
                     shortcut: recordingShortcut,
                     systemImageName: "stop.circle"
@@ -665,7 +682,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             menu.addItem(subtitleItem)
             menu.addItem(
                 makeMainMenuItem(
-                    "Resume Recording Now",
+                    L10n.string("Resume Recording Now"),
                     action: #selector(handleMainMenuResumeRecordingNow),
                     shortcut: recordingShortcut,
                     systemImageName: "play.circle"
@@ -673,7 +690,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             )
             menu.addItem(
                 makeMainMenuItem(
-                    "Turn Off Recording",
+                    L10n.string("Turn Off Recording"),
                     action: #selector(handleMainMenuStopRecording),
                     systemImageName: "stop.circle"
                 )
@@ -683,7 +700,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         menu.addItem(
             makeMainMenuItem(
-                "Start Recording",
+                L10n.string("Start Recording"),
                 action: #selector(handleMainMenuResumeRecordingNow),
                 shortcut: recordingShortcut,
                 systemImageName: "record.circle"
@@ -898,28 +915,28 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         menu.addItem(
             makeDockMenuItem(
-                isDashboardFrontAndCenter ? "Hide Dashboard" : "Open Dashboard",
+                isDashboardFrontAndCenter ? L10n.string("Hide Dashboard") : L10n.string("Open Dashboard"),
                 systemImageName: "rectangle.3.group",
                 action: #selector(handleDockToggleDashboard)
             )
         )
         menu.addItem(
             makeDockMenuItem(
-                "Open Timeline",
+                L10n.string("Open Timeline"),
                 systemImageName: "clock",
                 action: #selector(handleDockOpenTimeline)
             )
         )
         menu.addItem(
             makeDockMenuItem(
-                isSettingsFrontAndCenter ? "Hide Settings" : "Open Settings",
+                isSettingsFrontAndCenter ? L10n.string("Hide Settings") : L10n.string("Open Settings"),
                 systemImageName: "gearshape",
                 action: #selector(handleDockOpenSettings)
             )
         )
         menu.addItem(
             makeDockMenuItem(
-                "Get Help...",
+                L10n.string("Get Help..."),
                 systemImageName: "exclamationmark.bubble",
                 action: #selector(handleDockOpenFeedback)
             )
@@ -1048,11 +1065,11 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let alert = NSAlert()
         alert.alertStyle = .warning
         alert.icon = applicationIcon
-        alert.messageText = "Are you sure you want to quit Retrace?"
-        alert.informativeText = "Quitting Retrace will stop any active capture and end ongoing recording. You can keep Retrace running in the background without interruption."
-        alert.addButton(withTitle: "Quit Retrace")
-        alert.addButton(withTitle: "Run Retrace in Background")
-        alert.addButton(withTitle: "Cancel")
+        alert.messageText = L10n.string("Are you sure you want to quit Retrace?")
+        alert.informativeText = L10n.string("Quitting Retrace will stop any active capture and end ongoing recording. You can keep Retrace running in the background without interruption.")
+        alert.addButton(withTitle: L10n.string("Quit Retrace"))
+        alert.addButton(withTitle: L10n.string("Run Retrace in Background"))
+        alert.addButton(withTitle: L10n.string("Cancel"))
         return alert
     }
 
@@ -1208,7 +1225,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     ) async {
         let abandonmentMessage: String
         if abandonedRewriteCount > 0 {
-            abandonmentMessage = "\n\n\(abandonedRewriteCount) pending redaction rewrite job(s) tied to the missing key were marked failed."
+            abandonmentMessage = L10n.format("\n\n%lld pending redaction rewrite job(s) tied to the missing key were marked failed.", abandonedRewriteCount)
         } else {
             abandonmentMessage = ""
         }
@@ -1217,18 +1234,15 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             let alert = NSAlert()
             alert.alertStyle = .warning
             alert.icon = NSApp.applicationIconImage
-            alert.messageText = "Save Your Recovery Phrase"
-            alert.informativeText = """
-                Store this offline and keep it private.
-
-                Anyone with this phrase can recover your protected data. If you lose both this phrase and the Keychain copy on this Mac, that data is gone.\(abandonmentMessage)
-
-                Recovery Phrase:
-                \(recoveryPhrase)
-                """
-            alert.addButton(withTitle: "I Saved It")
-            alert.addButton(withTitle: "Copy Phrase")
-            alert.addButton(withTitle: "Save TXT")
+            alert.messageText = L10n.string("Save Your Recovery Phrase")
+            alert.informativeText = L10n.format(
+                "Store this offline and keep it private.\n\nAnyone with this phrase can recover your protected data. If you lose both this phrase and the Keychain copy on this Mac, that data is gone.%@\n\nRecovery Phrase:\n%@",
+                abandonmentMessage,
+                recoveryPhrase
+            )
+            alert.addButton(withTitle: L10n.string("I Saved It"))
+            alert.addButton(withTitle: L10n.string("Copy Phrase"))
+            alert.addButton(withTitle: L10n.string("Save TXT"))
 
             switch alert.runModal() {
             case .alertFirstButtonReturn:
@@ -1318,31 +1332,23 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         let alert = NSAlert()
         if isDriveDisconnected {
-            alert.messageText = "Storage Drive Not Found"
-            alert.informativeText = """
-                Retrace is configured to store data at:
-                \(customPath)
-
-                This location is not accessible. The drive may be disconnected.
-
-                What would you like to do?
-                """
+            alert.messageText = L10n.string("Storage Drive Not Found")
+            alert.informativeText = L10n.format(
+                "Retrace is configured to store data at:\n%@\n\nThis location is not accessible. The drive may be disconnected.\n\nWhat would you like to do?",
+                customPath
+            )
         } else {
-            alert.messageText = "Database Folder Not Found"
-            alert.informativeText = """
-                Retrace is configured to store data at:
-                \(customPath)
-
-                This folder no longer exists. It may have been moved or deleted.
-
-                What would you like to do?
-                """
+            alert.messageText = L10n.string("Database Folder Not Found")
+            alert.informativeText = L10n.format(
+                "Retrace is configured to store data at:\n%@\n\nThis folder no longer exists. It may have been moved or deleted.\n\nWhat would you like to do?",
+                customPath
+            )
         }
         alert.alertStyle = .warning
 
-        alert.addButton(withTitle: "Browse for Folder")
-        alert.addButton(withTitle: "Reset to Default Location")
-        alert.addButton(withTitle: "Quit")
+        alert.addButton(withTitle: L10n.string("Browse for Folder"))
+        alert.addButton(withTitle: L10n.string("Reset to Default Location"))
+        alert.addButton(withTitle: L10n.string("Quit"))
 
         let response = alert.runModal()
 
@@ -1383,8 +1389,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         panel.canChooseDirectories = true
         panel.canCreateDirectories = true
         panel.allowsMultipleSelection = false
-        panel.message = "Choose a folder for the Retrace database"
-        panel.prompt = "Select"
+        panel.message = L10n.string("Choose a folder for the Retrace database")
+        panel.prompt = L10n.string("Select")
 
         // Open at the specified directory if it exists
         if let dir = directory, FileManager.default.fileExists(atPath: dir) {
@@ -1404,11 +1410,11 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         case .missingChunks:
             let alert = NSAlert()
-            alert.messageText = "Missing Chunks Folder"
-            alert.informativeText = "The selected folder has retrace.db but is missing the 'chunks' folder with video files.\n\nRetrace may not be able to load existing video frames.\n\nDo you want to continue anyway?"
+            alert.messageText = L10n.string("Missing Chunks Folder")
+            alert.informativeText = L10n.string("The selected folder has retrace.db but is missing the 'chunks' folder with video files.\n\nRetrace may not be able to load existing video frames.\n\nDo you want to continue anyway?")
             alert.alertStyle = .warning
-            alert.addButton(withTitle: "Continue Anyway")
-            alert.addButton(withTitle: "Cancel")
+            alert.addButton(withTitle: L10n.string("Continue Anyway"))
+            alert.addButton(withTitle: L10n.string("Cancel"))
 
             if alert.runModal() != .alertFirstButtonReturn {
                 // User cancelled - let them pick again
@@ -1418,10 +1424,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         case .invalidFolder:
             let alert = NSAlert()
-            alert.messageText = "Invalid Folder Selection"
-            alert.informativeText = "The selected folder contains other files but is not a valid Retrace database folder.\n\nPlease select either:\n• An existing Retrace folder (with retrace.db)\n• An empty folder for a new database"
+            alert.messageText = L10n.string("Invalid Folder Selection")
+            alert.informativeText = L10n.string("The selected folder contains other files but is not a valid Retrace database folder.\n\nPlease select either:\n• An existing Retrace folder (with retrace.db)\n• An empty folder for a new database")
             alert.alertStyle = .critical
-            alert.addButton(withTitle: "OK")
+            alert.addButton(withTitle: L10n.string("OK"))
             alert.runModal()
 
             // Let them pick again
@@ -1429,10 +1435,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         case .unwritableFolder(let error):
             let alert = NSAlert()
-            alert.messageText = "Folder Not Writable"
+            alert.messageText = L10n.string("Folder Not Writable")
             alert.informativeText = error
             alert.alertStyle = .critical
-            alert.addButton(withTitle: "OK")
+            alert.addButton(withTitle: L10n.string("OK"))
             alert.runModal()
 
             // Let them pick again
@@ -1440,10 +1446,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         case .invalidDatabase(let error):
             let alert = NSAlert()
-            alert.messageText = "Invalid Retrace Database"
+            alert.messageText = L10n.string("Invalid Retrace Database")
             alert.informativeText = error
             alert.alertStyle = .critical
-            alert.addButton(withTitle: "OK")
+            alert.addButton(withTitle: L10n.string("OK"))
             alert.runModal()
 
             // Let them pick again
@@ -2027,9 +2033,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func dockRecordingMenuTitle() -> String {
         if menuBarManager?.isRecording == true {
-            return "Stop Recording"
+            return L10n.string("Stop Recording")
         }
-        return "Start Recording"
+        return L10n.string("Start Recording")
     }
 
     private var recordingIsRunning: Bool {
@@ -2051,10 +2057,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let seconds = remainingSeconds % 60
 
         if hours > 0 {
-            return String(format: "Resumes in %d:%02d:%02d", hours, minutes, seconds)
+            return L10n.format("Resumes in %d:%02d:%02d", hours, minutes, seconds)
         }
 
-        return String(format: "Resumes in %02d:%02d", minutes, seconds)
+        return L10n.format("Resumes in %02d:%02d", minutes, seconds)
     }
 
     private func dockRecordingMenuSymbolName() -> String {

@@ -208,7 +208,7 @@ public class DashboardWindowController: NSObject {
         )
 
         // Create hosting controller
-        let hostingController = NSHostingController(rootView: dashboardContent)
+        let hostingController = NSHostingController(rootView: dashboardContent.l10nRoot())
 
         // Create window
         let window = DashboardWindow(contentViewController: hostingController)

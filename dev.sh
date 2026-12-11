@@ -41,6 +41,10 @@ for name in ['RetraceEmbeddingHelper', 'RetraceCrashRecoveryHelper']:
 shutil.copy2(binaries/'Retrace', contents/'MacOS'/'Retrace Dev')
 for name in ['Retrace_Retrace.bundle', 'Retrace_Search.bundle']:
     shutil.copytree(binaries/name, contents/'Resources'/name, symlinks=True)
+# Surface the UI target's localization tables at the app Resources root so both
+# SwiftUI main-bundle lookups and Shared's L10n resolve them.
+for lproj in (contents/'Resources'/'Retrace_Retrace.bundle').rglob('*.lproj'):
+    shutil.copytree(lproj, contents/'Resources'/lproj.name, dirs_exist_ok=True)
 shutil.copy2(root/'THIRD_PARTY_NOTICES.md', contents/'Resources'/'THIRD_PARTY_NOTICES.md')
 launch = plistlib.loads((root/'UI/LaunchAgents/io.retrace.app.crash-recovery.plist').read_bytes())
 launch['Label'] = 'io.retrace.app.dev.crash-recovery'

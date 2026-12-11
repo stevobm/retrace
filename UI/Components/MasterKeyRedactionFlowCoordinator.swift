@@ -257,7 +257,7 @@ enum MasterKeyPromptUI {
         let alert = NSAlert()
         alert.alertStyle = .warning
         alert.icon = icon ?? NSApp.applicationIconImage
-        alert.messageText = "Master Key Missing"
+        alert.messageText = L10n.string("Master Key Missing")
         alert.informativeText = message
         alert.addButton(withTitle: recoverButtonTitle)
         alert.addButton(withTitle: createButtonTitle)
@@ -283,18 +283,18 @@ enum MasterKeyPromptUI {
             let alert = NSAlert()
             alert.alertStyle = .informational
             alert.icon = icon ?? NSApp.applicationIconImage
-            alert.messageText = "Recover Master Key"
-            alert.informativeText = "Paste the 22-word recovery phrase below, or import the TXT recovery file you previously saved."
+            alert.messageText = L10n.string("Recover Master Key")
+            alert.informativeText = L10n.string("Paste the 22-word recovery phrase below, or import the TXT recovery file you previously saved.")
             alert.accessoryView = accessoryView
-            alert.addButton(withTitle: "Recover")
-            alert.addButton(withTitle: "Import TXT")
-            alert.addButton(withTitle: "Cancel")
+            alert.addButton(withTitle: L10n.string("Recover"))
+            alert.addButton(withTitle: L10n.string("Import TXT"))
+            alert.addButton(withTitle: L10n.string("Cancel"))
 
             switch alert.runModal() {
             case .alertFirstButtonReturn:
                 let recoveryText = textView.string.trimmingCharacters(in: .whitespacesAndNewlines)
                 guard !recoveryText.isEmpty else {
-                    showRecoveryErrorAlert("Enter the recovery phrase or import the TXT file.")
+                    showRecoveryErrorAlert(L10n.string("Enter the recovery phrase or import the TXT file."))
                     continue
                 }
                 return .recover(text: recoveryText, method: .manualText)
@@ -314,10 +314,10 @@ enum MasterKeyPromptUI {
         let alert = NSAlert()
         alert.alertStyle = .warning
         alert.icon = icon ?? NSApp.applicationIconImage
-        alert.messageText = "Create New Master Key?"
+        alert.messageText = L10n.string("Create New Master Key?")
         alert.informativeText = message
-        alert.addButton(withTitle: "Create New Master Key")
-        alert.addButton(withTitle: "Cancel")
+        alert.addButton(withTitle: L10n.string("Create New Master Key"))
+        alert.addButton(withTitle: L10n.string("Cancel"))
         return alert.runModal() == .alertFirstButtonReturn
     }
 
@@ -336,7 +336,7 @@ enum MasterKeyPromptUI {
             try contents.write(to: url, atomically: true, encoding: .utf8)
             return .saved
         } catch {
-            showRecoveryErrorAlert("Couldn't save the recovery phrase.")
+            showRecoveryErrorAlert(L10n.string("Couldn't save the recovery phrase."))
             return .failed
         }
     }
@@ -345,11 +345,11 @@ enum MasterKeyPromptUI {
         let alert = NSAlert()
         alert.alertStyle = .informational
         alert.icon = icon ?? NSApp.applicationIconImage
-        alert.messageText = "Master Key Recovered"
+        alert.messageText = L10n.string("Master Key Recovered")
         alert.informativeText = hasPendingRewrites
-            ? "The master key was restored. Pending phrase-redaction rewrites will resume in the background."
-            : "The master key was restored successfully."
-        alert.addButton(withTitle: "OK")
+            ? L10n.string("The master key was restored. Pending phrase-redaction rewrites will resume in the background.")
+            : L10n.string("The master key was restored successfully.")
+        alert.addButton(withTitle: L10n.string("OK"))
         alert.runModal()
     }
 
@@ -357,9 +357,9 @@ enum MasterKeyPromptUI {
         let alert = NSAlert()
         alert.alertStyle = .critical
         alert.icon = icon ?? NSApp.applicationIconImage
-        alert.messageText = "Master Key Recovery Failed"
+        alert.messageText = L10n.string("Master Key Recovery Failed")
         alert.informativeText = message
-        alert.addButton(withTitle: "OK")
+        alert.addButton(withTitle: L10n.string("OK"))
         alert.runModal()
     }
 
