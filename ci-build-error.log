@@ -1,0 +1,156 @@
+swift-driver version: 1.120.5 Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)
+Target: x86_64-apple-macosx15.0
+Xcode 16.4
+Build version 16F6
+DEVELOPER_DIR=
+----- build log (last 150 lines) -----
+[729/765] Compiling Processing ExtractRequestInstrumentation.swift
+[730/765] Compiling Processing FrameProcessingQueue.swift
+[731/765] Compiling Processing FullFrameOCRCache.swift
+[732/765] Compiling Processing TileOCRProcessor.swift
+[733/765] Compiling Processing VisionOCR.swift
+/Users/runner/work/retrace/retrace/Capture/ScreenCapture/DisplaySwitchMonitor.swift:50:13: warning: non-sendable result type 'Notification?' cannot be sent from nonisolated context in call to instance method 'next()'; this is an error in the Swift 6 language mode
+ 48 | 
+ 49 |             // Observe when user switches to a different application
+ 50 |             for await notification in center.notifications(named: NSWorkspace.didActivateApplicationNotification) {
+    |             `- warning: non-sendable result type 'Notification?' cannot be sent from nonisolated context in call to instance method 'next()'; this is an error in the Swift 6 language mode
+ 51 |                 let activatedApp = Self.applicationSnapshot(
+ 52 |                     notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
+
+Swift.Optional:1:21: note: generic enum 'Optional' does not conform to the 'Sendable' protocol
+1 | @frozen public enum Optional<Wrapped> : ~Copyable where Wrapped : ~Copyable {
+  |                     `- note: generic enum 'Optional' does not conform to the 'Sendable' protocol
+2 |     case none
+3 |     case some(Wrapped)
+[734/765] Compiling Processing VisionOCRHelpers.swift
+/Users/runner/work/retrace/retrace/Capture/ScreenCapture/DisplaySwitchMonitor.swift:50:13: warning: non-sendable result type 'Notification?' cannot be sent from nonisolated context in call to instance method 'next()'; this is an error in the Swift 6 language mode
+ 48 | 
+ 49 |             // Observe when user switches to a different application
+ 50 |             for await notification in center.notifications(named: NSWorkspace.didActivateApplicationNotification) {
+    |             `- warning: non-sendable result type 'Notification?' cannot be sent from nonisolated context in call to instance method 'next()'; this is an error in the Swift 6 language mode
+ 51 |                 let activatedApp = Self.applicationSnapshot(
+ 52 |                     notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
+
+Swift.Optional:1:21: note: generic enum 'Optional' does not conform to the 'Sendable' protocol
+1 | @frozen public enum Optional<Wrapped> : ~Copyable where Wrapped : ~Copyable {
+  |                     `- note: generic enum 'Optional' does not conform to the 'Sendable' protocol
+2 |     case none
+3 |     case some(Wrapped)
+[735/765] Compiling Processing VisionOCRInstrumentation.swift
+/Users/runner/work/retrace/retrace/Capture/ScreenCapture/DisplaySwitchMonitor.swift:50:13: warning: non-sendable result type 'Notification?' cannot be sent from nonisolated context in call to instance method 'next()'; this is an error in the Swift 6 language mode
+ 48 | 
+ 49 |             // Observe when user switches to a different application
+ 50 |             for await notification in center.notifications(named: NSWorkspace.didActivateApplicationNotification) {
+    |             `- warning: non-sendable result type 'Notification?' cannot be sent from nonisolated context in call to instance method 'next()'; this is an error in the Swift 6 language mode
+ 51 |                 let activatedApp = Self.applicationSnapshot(
+ 52 |                     notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
+
+Swift.Optional:1:21: note: generic enum 'Optional' does not conform to the 'Sendable' protocol
+1 | @frozen public enum Optional<Wrapped> : ~Copyable where Wrapped : ~Copyable {
+  |                     `- note: generic enum 'Optional' does not conform to the 'Sendable' protocol
+2 |     case none
+3 |     case some(Wrapped)
+[736/765] Compiling Processing VisionOCRRequestConfig.swift
+/Users/runner/work/retrace/retrace/Capture/ScreenCapture/DisplaySwitchMonitor.swift:50:13: warning: non-sendable result type 'Notification?' cannot be sent from nonisolated context in call to instance method 'next()'; this is an error in the Swift 6 language mode
+ 48 | 
+ 49 |             // Observe when user switches to a different application
+ 50 |             for await notification in center.notifications(named: NSWorkspace.didActivateApplicationNotification) {
+    |             `- warning: non-sendable result type 'Notification?' cannot be sent from nonisolated context in call to instance method 'next()'; this is an error in the Swift 6 language mode
+ 51 |                 let activatedApp = Self.applicationSnapshot(
+ 52 |                     notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
+
+Swift.Optional:1:21: note: generic enum 'Optional' does not conform to the 'Sendable' protocol
+1 | @frozen public enum Optional<Wrapped> : ~Copyable where Wrapped : ~Copyable {
+  |                     `- note: generic enum 'Optional' does not conform to the 'Sendable' protocol
+2 |     case none
+3 |     case some(Wrapped)
+[737/765] Compiling Processing OCRTileCache.swift
+/Users/runner/work/retrace/retrace/Capture/ScreenCapture/DisplaySwitchMonitor.swift:50:13: warning: non-sendable result type 'Notification?' cannot be sent from nonisolated context in call to instance method 'next()'; this is an error in the Swift 6 language mode
+ 48 | 
+ 49 |             // Observe when user switches to a different application
+ 50 |             for await notification in center.notifications(named: NSWorkspace.didActivateApplicationNotification) {
+    |             `- warning: non-sendable result type 'Notification?' cannot be sent from nonisolated context in call to instance method 'next()'; this is an error in the Swift 6 language mode
+ 51 |                 let activatedApp = Self.applicationSnapshot(
+ 52 |                     notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
+
+Swift.Optional:1:21: note: generic enum 'Optional' does not conform to the 'Sendable' protocol
+1 | @frozen public enum Optional<Wrapped> : ~Copyable where Wrapped : ~Copyable {
+  |                     `- note: generic enum 'Optional' does not conform to the 'Sendable' protocol
+2 |     case none
+3 |     case some(Wrapped)
+[738/765] Compiling Processing RegionOCRMerger.swift
+/Users/runner/work/retrace/retrace/Capture/ScreenCapture/DisplaySwitchMonitor.swift:50:13: warning: non-sendable result type 'Notification?' cannot be sent from nonisolated context in call to instance method 'next()'; this is an error in the Swift 6 language mode
+ 48 | 
+ 49 |             // Observe when user switches to a different application
+ 50 |             for await notification in center.notifications(named: NSWorkspace.didActivateApplicationNotification) {
+    |             `- warning: non-sendable result type 'Notification?' cannot be sent from nonisolated context in call to instance method 'next()'; this is an error in the Swift 6 language mode
+ 51 |                 let activatedApp = Self.applicationSnapshot(
+ 52 |                     notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
+
+Swift.Optional:1:21: note: generic enum 'Optional' does not conform to the 'Sendable' protocol
+1 | @frozen public enum Optional<Wrapped> : ~Copyable where Wrapped : ~Copyable {
+  |                     `- note: generic enum 'Optional' does not conform to the 'Sendable' protocol
+2 |     case none
+3 |     case some(Wrapped)
+[739/765] Compiling Processing RegionOCRResult.swift
+/Users/runner/work/retrace/retrace/Capture/ScreenCapture/DisplaySwitchMonitor.swift:50:13: warning: non-sendable result type 'Notification?' cannot be sent from nonisolated context in call to instance method 'next()'; this is an error in the Swift 6 language mode
+ 48 | 
+ 49 |             // Observe when user switches to a different application
+ 50 |             for await notification in center.notifications(named: NSWorkspace.didActivateApplicationNotification) {
+    |             `- warning: non-sendable result type 'Notification?' cannot be sent from nonisolated context in call to instance method 'next()'; this is an error in the Swift 6 language mode
+ 51 |                 let activatedApp = Self.applicationSnapshot(
+ 52 |                     notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
+
+Swift.Optional:1:21: note: generic enum 'Optional' does not conform to the 'Sendable' protocol
+1 | @frozen public enum Optional<Wrapped> : ~Copyable where Wrapped : ~Copyable {
+  |                     `- note: generic enum 'Optional' does not conform to the 'Sendable' protocol
+2 |     case none
+3 |     case some(Wrapped)
+[740/765] Emitting module Processing
+[751/770] Compiling Processing VisionOCRResidualSupport.swift
+[752/770] Compiling Processing WindowOCR.swift
+[753/770] Compiling Processing ProcessingManager.swift
+[754/770] Compiling Processing TextMerger.swift
+[755/770] Compiling Processing URLExtractor.swift
+/Users/runner/work/retrace/retrace/Processing/Accessibility/AccessibilityOCRCorrector.swift:521:17: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+519 |         for node in ordered.reversed() {
+520 |             let before = neighbors[node].before, after = neighbors[node].after
+521 |             let candidates = [before + [node] + after,
+    |                 `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+522 |                               Array(before.prefix(1)) + [node],
+523 |                               [node] + Array(after.prefix(1)),
+/Users/runner/work/retrace/retrace/Processing/Accessibility/AccessibilityOCRCorrector.swift:521:17: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+519 |         for node in ordered.reversed() {
+520 |             let before = neighbors[node].before, after = neighbors[node].after
+521 |             let candidates = [before + [node] + after,
+    |                 `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+522 |                               Array(before.prefix(1)) + [node],
+523 |                               [node] + Array(after.prefix(1)),
+/Users/runner/work/retrace/retrace/Processing/Accessibility/AccessibilityOCRCorrector.swift:521:17: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+519 |         for node in ordered.reversed() {
+520 |             let before = neighbors[node].before, after = neighbors[node].after
+521 |             let candidates = [before + [node] + after,
+    |                 `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+522 |                               Array(before.prefix(1)) + [node],
+523 |                               [node] + Array(after.prefix(1)),
+/Users/runner/work/retrace/retrace/Processing/Accessibility/AccessibilityOCRCorrector.swift:521:17: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+519 |         for node in ordered.reversed() {
+520 |             let before = neighbors[node].before, after = neighbors[node].after
+521 |             let candidates = [before + [node] + after,
+    |                 `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+522 |                               Array(before.prefix(1)) + [node],
+523 |                               [node] + Array(after.prefix(1)),
+/Users/runner/work/retrace/retrace/Processing/Accessibility/AccessibilityOCRCorrector.swift:521:17: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+519 |         for node in ordered.reversed() {
+520 |             let before = neighbors[node].before, after = neighbors[node].after
+521 |             let candidates = [before + [node] + after,
+    |                 `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+522 |                               Array(before.prefix(1)) + [node],
+523 |                               [node] + Array(after.prefix(1)),
+/Users/runner/work/retrace/retrace/Processing/Accessibility/AccessibilityOCRCorrector.swift:521:17: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+519 |         for node in ordered.reversed() {
+520 |             let before = neighbors[node].before, after = neighbors[node].after
+521 |             let candidates = [before + [node] + after,
+    |                 `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+522 |                               Array(before.prefix(1)) + [node],
+523 |                               [node] + Array(after.prefix(1)),
