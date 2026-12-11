@@ -1,0 +1,156 @@
+swift-driver version: 1.120.5 Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)
+Target: x86_64-apple-macosx15.0
+Xcode 16.4
+Build version 16F6
+DEVELOPER_DIR=
+----- build log (last 150 lines) -----
+219 |         self.window = window
+220 |         self.hostingController = hostingController
+    |                                |- error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+    |                                `- note: arguments to generic parameter 'Content' ('some View' and 'StandaloneQuickCommentView') are expected to be equal
+221 |         self.isVisible = true
+222 |         self.isPresentationPending = false
+[923/941] Compiling Retrace FeedbackExportIO.swift
+/Users/runner/work/retrace/retrace/UI/Views/FullscreenTimeline/StandaloneCommentComposerWindowController.swift:220:32: error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+218 | 
+219 |         self.window = window
+220 |         self.hostingController = hostingController
+    |                                |- error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+    |                                `- note: arguments to generic parameter 'Content' ('some View' and 'StandaloneQuickCommentView') are expected to be equal
+221 |         self.isVisible = true
+222 |         self.isPresentationPending = false
+[924/941] Compiling Retrace FeedbackFormView.swift
+/Users/runner/work/retrace/retrace/UI/Views/FullscreenTimeline/StandaloneCommentComposerWindowController.swift:220:32: error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+218 | 
+219 |         self.window = window
+220 |         self.hostingController = hostingController
+    |                                |- error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+    |                                `- note: arguments to generic parameter 'Content' ('some View' and 'StandaloneQuickCommentView') are expected to be equal
+221 |         self.isVisible = true
+222 |         self.isPresentationPending = false
+[925/941] Compiling Retrace FeedbackLogSnapshotter.swift
+/Users/runner/work/retrace/retrace/UI/Views/FullscreenTimeline/StandaloneCommentComposerWindowController.swift:220:32: error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+218 | 
+219 |         self.window = window
+220 |         self.hostingController = hostingController
+    |                                |- error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+    |                                `- note: arguments to generic parameter 'Content' ('some View' and 'StandaloneQuickCommentView') are expected to be equal
+221 |         self.isVisible = true
+222 |         self.isPresentationPending = false
+[926/941] Compiling Retrace FeedbackModels.swift
+/Users/runner/work/retrace/retrace/UI/Views/FullscreenTimeline/StandaloneCommentComposerWindowController.swift:220:32: error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+218 | 
+219 |         self.window = window
+220 |         self.hostingController = hostingController
+    |                                |- error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+    |                                `- note: arguments to generic parameter 'Content' ('some View' and 'StandaloneQuickCommentView') are expected to be equal
+221 |         self.isVisible = true
+222 |         self.isPresentationPending = false
+[927/941] Compiling Retrace FeedbackService.swift
+/Users/runner/work/retrace/retrace/UI/Views/FullscreenTimeline/StandaloneCommentComposerWindowController.swift:220:32: error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+218 | 
+219 |         self.window = window
+220 |         self.hostingController = hostingController
+    |                                |- error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+    |                                `- note: arguments to generic parameter 'Content' ('some View' and 'StandaloneQuickCommentView') are expected to be equal
+221 |         self.isVisible = true
+222 |         self.isPresentationPending = false
+[928/941] Compiling Retrace FeedbackSubmissionExport.swift
+/Users/runner/work/retrace/retrace/UI/Views/FullscreenTimeline/StandaloneCommentComposerWindowController.swift:220:32: error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+218 | 
+219 |         self.window = window
+220 |         self.hostingController = hostingController
+    |                                |- error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+    |                                `- note: arguments to generic parameter 'Content' ('some View' and 'StandaloneQuickCommentView') are expected to be equal
+221 |         self.isVisible = true
+222 |         self.isPresentationPending = false
+[929/941] Compiling Retrace FeedbackSubmissionTransport.swift
+/Users/runner/work/retrace/retrace/UI/Views/FullscreenTimeline/StandaloneCommentComposerWindowController.swift:220:32: error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+218 | 
+219 |         self.window = window
+220 |         self.hostingController = hostingController
+    |                                |- error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+    |                                `- note: arguments to generic parameter 'Content' ('some View' and 'StandaloneQuickCommentView') are expected to be equal
+221 |         self.isVisible = true
+222 |         self.isPresentationPending = false
+[930/941] Compiling Retrace CommentComposerChrome.swift
+/Users/runner/work/retrace/retrace/UI/Views/FullscreenTimeline/StandaloneCommentComposerWindowController.swift:220:32: error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+218 | 
+219 |         self.window = window
+220 |         self.hostingController = hostingController
+    |                                |- error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+    |                                `- note: arguments to generic parameter 'Content' ('some View' and 'StandaloneQuickCommentView') are expected to be equal
+221 |         self.isVisible = true
+222 |         self.isPresentationPending = false
+[931/941] Compiling Retrace CommentContextPreviewCard.swift
+/Users/runner/work/retrace/retrace/UI/Views/FullscreenTimeline/StandaloneCommentComposerWindowController.swift:220:32: error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+218 | 
+219 |         self.window = window
+220 |         self.hostingController = hostingController
+    |                                |- error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+    |                                `- note: arguments to generic parameter 'Content' ('some View' and 'StandaloneQuickCommentView') are expected to be equal
+221 |         self.isVisible = true
+222 |         self.isPresentationPending = false
+[932/941] Compiling Retrace FullscreenFrameView.swift
+/Users/runner/work/retrace/retrace/UI/Views/FullscreenTimeline/StandaloneCommentComposerWindowController.swift:220:32: error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+218 | 
+219 |         self.window = window
+220 |         self.hostingController = hostingController
+    |                                |- error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+    |                                `- note: arguments to generic parameter 'Content' ('some View' and 'StandaloneQuickCommentView') are expected to be equal
+221 |         self.isVisible = true
+222 |         self.isPresentationPending = false
+[933/941] Compiling Retrace PIPThumbnailView.swift
+/Users/runner/work/retrace/retrace/UI/Views/FullscreenTimeline/StandaloneCommentComposerWindowController.swift:220:32: error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+218 | 
+219 |         self.window = window
+220 |         self.hostingController = hostingController
+    |                                |- error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+    |                                `- note: arguments to generic parameter 'Content' ('some View' and 'StandaloneQuickCommentView') are expected to be equal
+221 |         self.isVisible = true
+222 |         self.isPresentationPending = false
+[934/941] Compiling Retrace ScrollCaptureView.swift
+/Users/runner/work/retrace/retrace/UI/Views/FullscreenTimeline/StandaloneCommentComposerWindowController.swift:220:32: error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+218 | 
+219 |         self.window = window
+220 |         self.hostingController = hostingController
+    |                                |- error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+    |                                `- note: arguments to generic parameter 'Content' ('some View' and 'StandaloneQuickCommentView') are expected to be equal
+221 |         self.isVisible = true
+222 |         self.isPresentationPending = false
+[935/941] Compiling Retrace SearchFilterBar.swift
+/Users/runner/work/retrace/retrace/UI/Views/FullscreenTimeline/StandaloneCommentComposerWindowController.swift:220:32: error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+218 | 
+219 |         self.window = window
+220 |         self.hostingController = hostingController
+    |                                |- error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+    |                                `- note: arguments to generic parameter 'Content' ('some View' and 'StandaloneQuickCommentView') are expected to be equal
+221 |         self.isVisible = true
+222 |         self.isPresentationPending = false
+[936/941] Compiling Retrace SimpleTimelineView.swift
+/Users/runner/work/retrace/retrace/UI/Views/FullscreenTimeline/StandaloneCommentComposerWindowController.swift:220:32: error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+218 | 
+219 |         self.window = window
+220 |         self.hostingController = hostingController
+    |                                |- error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+    |                                `- note: arguments to generic parameter 'Content' ('some View' and 'StandaloneQuickCommentView') are expected to be equal
+221 |         self.isVisible = true
+222 |         self.isPresentationPending = false
+[937/941] Compiling Retrace SpotlightSearchOverlay.swift
+/Users/runner/work/retrace/retrace/UI/Views/FullscreenTimeline/StandaloneCommentComposerWindowController.swift:220:32: error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+218 | 
+219 |         self.window = window
+220 |         self.hostingController = hostingController
+    |                                |- error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+    |                                `- note: arguments to generic parameter 'Content' ('some View' and 'StandaloneQuickCommentView') are expected to be equal
+221 |         self.isVisible = true
+222 |         self.isPresentationPending = false
+[938/941] Compiling Retrace StandaloneCommentComposerWindowController.swift
+/Users/runner/work/retrace/retrace/UI/Views/FullscreenTimeline/StandaloneCommentComposerWindowController.swift:220:32: error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+218 | 
+219 |         self.window = window
+220 |         self.hostingController = hostingController
+    |                                |- error: cannot assign value of type 'NSHostingController<some View>' to type 'NSHostingController<StandaloneQuickCommentView>'
+    |                                `- note: arguments to generic parameter 'Content' ('some View' and 'StandaloneQuickCommentView') are expected to be equal
+221 |         self.isVisible = true
+222 |         self.isPresentationPending = false
