@@ -1837,6 +1837,7 @@ public class MenuBarManager: ObservableObject {
         }
     }
 
+    @MainActor
     static func primaryActions(
         isDashboardFrontAndCenter: Bool,
         isSystemMonitorFrontAndCenter: Bool
