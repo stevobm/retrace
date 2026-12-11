@@ -19,7 +19,7 @@ jobs:
           # arm64 app so the artifact still runs natively on Apple Silicon.
           - os: macos-15-intel
             arch: arm64
-            run_tests: false
+            run_tests: true
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     steps:
@@ -28,13 +28,13 @@ jobs:
       - name: Build all targets
         env:
           ARCH: ${{ matrix.arch }}
-        run: swift build $ARCH
+        run: swift build $ARCH --build-system native
 
       - name: Stage Retrace Dev.app bundle
         env:
           ARCH: ${{ matrix.arch }}
         run: |
-          BIN_PATH="$(swift build -c debug --show-bin-path $ARCH)"
+          BIN_PATH="$(swift build -c debug --show-bin-path $ARCH --build-system native)"
           STAGE="$RUNNER_TEMP/retrace-dev-stage"
           mkdir -p "$STAGE"
           python3 - "$PWD" "$BIN_PATH" "$STAGE" ".build" <<'PY'
@@ -92,4 +92,4 @@ jobs:
 
       - name: Run localization tests
         if: matrix.run_tests
-        run: swift test --filter LocalizationManagerTests
+        run: swift test --filter LocalizationManagerTests --build-system native
