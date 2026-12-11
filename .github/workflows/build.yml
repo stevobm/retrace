@@ -1,0 +1,77 @@
+name: Build Retrace (macOS)
+
+on:
+  push:
+    branches: [feat/i18n]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build all targets
+        run: swift build
+
+      - name: Stage Retrace Dev.app bundle
+        run: |
+          BIN_PATH="$(swift build -c debug --show-bin-path)"
+          STAGE="$RUNNER_TEMP/retrace-dev-stage"
+          mkdir -p "$STAGE"
+          python3 - "$PWD" "$BIN_PATH" "$STAGE" ".build" <<'PY'
+          import pathlib, plistlib, re, shutil, subprocess, sys
+          root, binaries, stage, build_root = map(pathlib.Path, sys.argv[1:])
+          contents = stage/'Retrace Dev.app'/'Contents'
+          (contents/'MacOS').mkdir(parents=True)
+          (contents/'Resources').mkdir()
+          (contents/'Frameworks').mkdir()
+          (contents/'Library'/'Helpers').mkdir(parents=True)
+          (contents/'Library'/'LaunchAgents').mkdir()
+          shutil.copy2(binaries/'RetraceCLI', contents/'MacOS'/'RetraceCLI')
+          shutil.copy2(binaries/'RetraceCrashRecoveryHelper', contents/'Library'/'Helpers'/'RetraceCrashRecoveryHelper')
+          shutil.copy2(binaries/'Retrace', contents/'MacOS'/'Retrace Dev')
+          for name in ['Retrace_Retrace.bundle', 'Retrace_Search.bundle']:
+              shutil.copytree(binaries/name, contents/'Resources'/name, symlinks=True)
+          # Surface the UI target's localization tables at the app Resources root so
+          # SwiftUI main-bundle lookups and Shared's L10n resolve them.
+          for lproj in (contents/'Resources'/'Retrace_Retrace.bundle').rglob('*.lproj'):
+              shutil.copytree(lproj, contents/'Resources'/lproj.name, dirs_exist_ok=True)
+          shutil.copy2(root/'THIRD_PARTY_NOTICES.md', contents/'Resources'/'THIRD_PARTY_NOTICES.md')
+          launch = plistlib.loads((root/'UI/LaunchAgents/io.retrace.app.crash-recovery.plist').read_bytes())
+          launch['Label'] = 'io.retrace.app.dev.crash-recovery'
+          launch['MachServices'] = {'io.retrace.app.dev.crash-recovery': True}
+          (contents/'Library/LaunchAgents/io.retrace.app.dev.crash-recovery.plist').write_bytes(plistlib.dumps(launch))
+          shutil.copy2(root/'AppIcon.icns', contents/'Resources'/'AppIcon.icns')
+          framework = next((build_root/'artifacts').rglob('Sparkle.framework'))
+          shutil.copytree(framework, contents/'Frameworks'/'Sparkle.framework', symlinks=True)
+          with (root/'UI'/'Info.plist').open('rb') as f: info=plistlib.load(f)
+          info={k:v for k,v in info.items() if not(isinstance(v,str) and '$(' in v)}
+          project = (root/'project.yml').read_text()
+          version = re.search(r'MARKETING_VERSION:\s*"?([^"\s]+)', project).group(1)
+          build = re.search(r'CURRENT_PROJECT_VERSION:\s*"?([^"\s]+)', project).group(1)
+          info.update(CFBundleIdentifier='io.retrace.app.dev', CFBundleExecutable='Retrace Dev',
+                      CFBundleName='Retrace Dev', CFBundleDisplayName='Retrace Dev', CFBundlePackageType='APPL',
+                      CFBundleShortVersionString=version, CFBundleVersion=build, CFBundleIconFile='AppIcon',
+                      RetraceIsDevBuild=True, SUEnableAutomaticChecks=False, SUAutomaticallyUpdate=False,
+                      RetraceGitBranch=subprocess.check_output(['git','branch','--show-current'],text=True).strip(),
+                      RetraceGitCommit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+                      CFBundleURLTypes=[{'CFBundleURLName':'io.retrace.app.dev','CFBundleURLSchemes':['retrace-dev']}])
+          with (contents/'Info.plist').open('wb') as f: plistlib.dump(info,f)
+          PY
+          install_name_tool -add_rpath @executable_path/../Frameworks "$STAGE/Retrace Dev.app/Contents/MacOS/Retrace Dev"
+          install_name_tool -add_rpath @executable_path/../Frameworks "$STAGE/Retrace Dev.app/Contents/MacOS/RetraceCLI"
+          codesign --force --deep --sign - "$STAGE/Retrace Dev.app"
+          codesign --verify --deep "$STAGE/Retrace Dev.app"
+          cd "$STAGE" && ditto -c -k --keepParent "Retrace Dev.app" "$GITHUB_WORKSPACE/Retrace-Dev-app.zip"
+
+      - name: Upload app artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Retrace-Dev-app
+          path: Retrace-Dev-app.zip
+          retention-days: 90
+
+      - name: Run localization tests
+        run: swift test --filter LocalizationManagerTests
