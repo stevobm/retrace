@@ -1,0 +1,47 @@
+swift-driver version: 1.120.5 Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)
+Target: x86_64-apple-macosx15.0
+Xcode 16.4
+Build version 16F6
+DEVELOPER_DIR=
+----- unique errors -----
+----- last 40 lines -----
+[903/941] Compiling Retrace StorageSettingsView.swift
+[904/941] Compiling Retrace TagManagementSettingsView.swift
+[905/941] Compiling Retrace SettingsCard.swift
+[906/941] Compiling Retrace SettingsDefaults.swift
+[907/941] Compiling Retrace SettingsSearchEntry.swift
+[908/941] Compiling Retrace SettingsSearchField.swift
+[909/941] Compiling Retrace SettingsSearchOverlay.swift
+[910/941] Compiling Retrace SettingsShortcutCaptureField.swift
+[911/941] Compiling Retrace SettingsSidebar.swift
+[912/941] Compiling Retrace SettingsTab.swift
+[913/941] Compiling Retrace SettingsView.swift
+[914/941] Compiling Retrace resource_bundle_accessor.swift
+[915/941] Compiling Retrace DashboardWindowController.swift
+[916/941] Compiling Retrace MiniLineGraphView.swift
+[917/941] Compiling Retrace SystemMonitorView.swift
+[918/941] Compiling Retrace SystemMonitorWindowController.swift
+[919/941] Compiling Retrace FeedbackCompression.swift
+[920/941] Compiling Retrace FeedbackCrashCompaction.swift
+[921/941] Compiling Retrace FeedbackDiagnosticsCollector.swift
+[922/941] Compiling Retrace FeedbackDiagnosticsPresentation.swift
+[923/941] Compiling Retrace FeedbackExportIO.swift
+[924/941] Compiling Retrace FeedbackFormView.swift
+[925/941] Compiling Retrace FeedbackLogSnapshotter.swift
+[926/941] Compiling Retrace FeedbackModels.swift
+[927/941] Compiling Retrace FeedbackService.swift
+[928/941] Compiling Retrace FeedbackSubmissionExport.swift
+[929/941] Compiling Retrace FeedbackSubmissionTransport.swift
+[930/941] Compiling Retrace CommentComposerChrome.swift
+[931/941] Compiling Retrace CommentContextPreviewCard.swift
+[932/941] Compiling Retrace FullscreenFrameView.swift
+[933/941] Compiling Retrace PIPThumbnailView.swift
+[934/941] Compiling Retrace ScrollCaptureView.swift
+[935/941] Compiling Retrace SearchFilterBar.swift
+[936/941] Compiling Retrace SimpleTimelineView.swift
+[937/941] Compiling Retrace SpotlightSearchOverlay.swift
+[938/941] Compiling Retrace StandaloneCommentComposerWindowController.swift
+[938/941] Write Objects.LinkFileList
+[939/941] Linking Retrace
+[940/941] Applying Retrace
+Build complete! (556.52s)
