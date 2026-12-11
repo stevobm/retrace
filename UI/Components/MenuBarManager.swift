@@ -5,6 +5,7 @@ import Shared
 import Dispatch
 
 /// Manages the macOS menu bar icon and status menu
+@MainActor
 public class MenuBarManager: ObservableObject {
     typealias PrimaryAction = (title: String, imageSystemName: String)
 

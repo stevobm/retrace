@@ -624,6 +624,7 @@ extension SettingsView {
     }
 
     /// Shows a simple alert dialog with an OK button
+    @MainActor
     func showDatabaseAlert(type: AlertType, title: String, message: String) {
         let alert = NSAlert()
         alert.messageText = title
@@ -644,6 +645,7 @@ extension SettingsView {
 
     /// Shows a confirmation dialog with Continue/Cancel buttons
     /// Returns true if the user clicked the primary button
+    @MainActor
     func showDatabaseConfirmation(title: String, message: String, primaryButton: String) -> Bool {
         let alert = NSAlert()
         alert.messageText = title

@@ -90,7 +90,7 @@ jobs:
       - name: Record build failure to branch
         if: failure()
         run: |
-          { cat "$RUNNER_TEMP/env.txt" 2>/dev/null; echo "----- build log (last 150 lines) -----"; tail -150 "$RUNNER_TEMP/build.log" 2>/dev/null; } > ci-build-error.log || true
+          { cat "$RUNNER_TEMP/env.txt" 2>/dev/null; echo "----- unique errors -----"; grep -E "\.swift.*error:" "$RUNNER_TEMP/build.log" 2>/dev/null | sort -u | head -80; echo "----- last 40 lines -----"; tail -40 "$RUNNER_TEMP/build.log" 2>/dev/null; } > ci-build-error.log || true
           git config user.name "retrace-ci"
           git config user.email "retrace-ci@users.noreply.github.com"
           git add -f ci-build-error.log
