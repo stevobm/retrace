@@ -518,10 +518,11 @@ public enum AccessibilityOCRCorrector {
         // Other overlapping queries retain earlier passages and separate flows.
         for node in ordered.reversed() {
             let before = neighbors[node].before, after = neighbors[node].after
-            let candidates = [before + [node] + after,
-                              Array(before.prefix(1)) + [node],
-                              [node] + Array(after.prefix(1)),
-                              Array(before.prefix(1)) + [node] + Array(after.prefix(1))]
+            let fullWindow = before + [node] + after
+            let leadingWitness = Array(before.prefix(1)) + [node]
+            let trailingWitness = [node] + Array(after.prefix(1))
+            let bothWitnesses = Array(before.prefix(1)) + [node] + Array(after.prefix(1))
+            let candidates = [fullWindow, leadingWitness, trailingWitness, bothWitnesses]
             for candidate in candidates {
                 let chosen = Set(candidate), indices = ordered.filter { chosen.contains($0) }
                 guard indices.count > 1, seen.insert(indices).inserted else { continue }
