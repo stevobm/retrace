@@ -17,6 +17,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Capture toolchain info
+        run: |
+          { swift --version; xcodebuild -version; echo "DEVELOPER_DIR=$DEVELOPER_DIR"; } > "$RUNNER_TEMP/env.txt" 2>&1 || true
+
       - name: Build all targets (cross-compile to arm64)
         run: |
           set -o pipefail
@@ -86,10 +90,10 @@ jobs:
       - name: Record build failure to branch
         if: failure()
         run: |
-          cp "$RUNNER_TEMP/build.log" ci-build-error.log 2>/dev/null || echo "no build log captured" > ci-build-error.log
+          { cat "$RUNNER_TEMP/env.txt" 2>/dev/null; echo "----- build log (last 150 lines) -----"; tail -150 "$RUNNER_TEMP/build.log" 2>/dev/null; } > ci-build-error.log || true
           git config user.name "retrace-ci"
           git config user.email "retrace-ci@users.noreply.github.com"
-          git add ci-build-error.log
+          git add -f ci-build-error.log
           git commit -m "ci: 记录构建失败日志 [skip ci]"
           git pull --rebase origin "${{ github.ref_name }}" || true
           git push origin "HEAD:${{ github.ref_name }}"
