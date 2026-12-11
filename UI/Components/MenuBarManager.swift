@@ -19,7 +19,7 @@ public class MenuBarManager: ObservableObject {
     private var statusItem: NSStatusItem?
     private var statusMenu: NSMenu?
     private var lastStatusMenuOpenEventTimestamp: TimeInterval = 0
-    private var localStatusClickMonitor: Any?
+    private nonisolated(unsafe) var localStatusClickMonitor: Any?
     private let coordinator: AppCoordinator
     private let onboardingManager: OnboardingManager
     private var refreshTimer: DispatchSourceTimer?
@@ -1388,7 +1388,7 @@ public class MenuBarManager: ObservableObject {
         Log.debug("[MenuBarLifecycle] installed local secondary-click monitor", category: .ui)
     }
 
-    private func teardownStatusClickMonitors() {
+    nonisolated private func teardownStatusClickMonitors() {
         if let localStatusClickMonitor {
             NSEvent.removeMonitor(localStatusClickMonitor)
             self.localStatusClickMonitor = nil
