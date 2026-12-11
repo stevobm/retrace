@@ -7,17 +7,34 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Native arm64 runner: native build + runs the localization tests.
+          - os: macos-26
+            arch: ""
+            run_tests: true
+          # Intel runner with a much shorter queue; cross-compiles a native
+          # arm64 app so the artifact still runs natively on Apple Silicon.
+          - os: macos-15-intel
+            arch: arm64
+            run_tests: false
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
       - name: Build all targets
-        run: swift build
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: swift build $ARCH
 
       - name: Stage Retrace Dev.app bundle
+        env:
+          ARCH: ${{ matrix.arch }}
         run: |
-          BIN_PATH="$(swift build -c debug --show-bin-path)"
+          BIN_PATH="$(swift build -c debug --show-bin-path $ARCH)"
           STAGE="$RUNNER_TEMP/retrace-dev-stage"
           mkdir -p "$STAGE"
           python3 - "$PWD" "$BIN_PATH" "$STAGE" ".build" <<'PY'
@@ -64,14 +81,15 @@ jobs:
           install_name_tool -add_rpath @executable_path/../Frameworks "$STAGE/Retrace Dev.app/Contents/MacOS/RetraceCLI"
           codesign --force --deep --sign - "$STAGE/Retrace Dev.app"
           codesign --verify --deep "$STAGE/Retrace Dev.app"
-          cd "$STAGE" && ditto -c -k --keepParent "Retrace Dev.app" "$GITHUB_WORKSPACE/Retrace-Dev-app.zip"
+          cd "$STAGE" && ditto -c -k --keepParent "Retrace Dev.app" "$GITHUB_WORKSPACE/Retrace-Dev-app-${{ matrix.os }}.zip"
 
       - name: Upload app artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Retrace-Dev-app
-          path: Retrace-Dev-app.zip
+          name: Retrace-Dev-app-${{ matrix.os }}
+          path: Retrace-Dev-app-${{ matrix.os }}.zip
           retention-days: 90
 
       - name: Run localization tests
+        if: matrix.run_tests
         run: swift test --filter LocalizationManagerTests
