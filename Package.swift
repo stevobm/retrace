@@ -16,6 +16,7 @@ import PackageDescription
 
 let package = Package(
     name: "Retrace",
+    defaultLocalization: "en",
     platforms: [
         .macOS(.v13)
     ],
