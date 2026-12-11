@@ -10,9 +10,17 @@ permissions:
 
 jobs:
   build:
-    # Intel runners are far less contended than the free arm64 pool; we
-    # cross-compile a native arm64 app so it still runs natively on Apple Silicon.
-    runs-on: macos-15-intel
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15-intel
+            archflag: "--arch arm64"
+          - os: macos-26
+            archflag: ""
+          - os: macos-15
+            archflag: ""
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -21,14 +29,18 @@ jobs:
         run: |
           { swift --version; xcodebuild -version; echo "DEVELOPER_DIR=$DEVELOPER_DIR"; } > "$RUNNER_TEMP/env.txt" 2>&1 || true
 
-      - name: Build all targets (cross-compile to arm64)
+      - name: Build all targets
+        env:
+          ARCHFLAG: ${{ matrix.archflag }}
         run: |
           set -o pipefail
-          swift build --arch arm64 --build-system native 2>&1 | tee "$RUNNER_TEMP/build.log" | tail -40
+          swift build $ARCHFLAG --build-system native 2>&1 | tee "$RUNNER_TEMP/build.log" | tail -40
 
       - name: Stage Retrace Dev.app bundle
+        env:
+          ARCHFLAG: ${{ matrix.archflag }}
         run: |
-          BIN_PATH="$(swift build -c debug --show-bin-path --arch arm64 --build-system native)"
+          BIN_PATH="$(swift build -c debug --show-bin-path $ARCHFLAG --build-system native)"
           STAGE="$RUNNER_TEMP/retrace-dev-stage"
           mkdir -p "$STAGE"
           python3 - "$PWD" "$BIN_PATH" "$STAGE" ".build" <<'PY'
@@ -75,13 +87,13 @@ jobs:
           install_name_tool -add_rpath @executable_path/../Frameworks "$STAGE/Retrace Dev.app/Contents/MacOS/RetraceCLI"
           codesign --force --deep --sign - "$STAGE/Retrace Dev.app"
           codesign --verify --deep "$STAGE/Retrace Dev.app"
-          cd "$STAGE" && ditto -c -k --keepParent "Retrace Dev.app" "$GITHUB_WORKSPACE/Retrace-Dev-app-arm64.zip"
+          cd "$STAGE" && ditto -c -k --keepParent "Retrace Dev.app" "$GITHUB_WORKSPACE/Retrace-Dev-app-${{ matrix.os }}.zip"
 
       - name: Upload app artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Retrace-Dev-app-arm64
-          path: Retrace-Dev-app-arm64.zip
+          name: Retrace-Dev-app-${{ matrix.os }}
+          path: Retrace-Dev-app-${{ matrix.os }}.zip
           retention-days: 90
 
       - name: Run localization tests (x86 host)
