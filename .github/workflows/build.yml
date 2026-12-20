@@ -99,7 +99,9 @@ jobs:
       - name: Run localization tests (host arch)
         run: |
           set -o pipefail
-          swift test --filter LocalizationManagerTests --disable-swift-testing --build-system native 2>&1 | tee "$RUNNER_TEMP/test.log" | tail -30
+          swift build --build-tests --build-system native $ARCHFLAG 2>&1 | tee "$RUNNER_TEMP/test.log" | tail -30
+          TESTBIN="$(swift build --show-bin-path --build-tests --build-system native $ARCHFLAG)"
+          xcrun xctest -XCTest 'LocalizationManagerTests' "$TESTBIN/RetraceTests.xctest" 2>&1 | tee "$RUNNER_TEMP/xctest.log" | tail -60
 
       - name: Record build failure to branch
         if: failure()
@@ -108,8 +110,10 @@ jobs:
             cat "$RUNNER_TEMP/env.txt" 2>/dev/null
             echo "----- unique errors -----"
             grep -E "\.swift.*error:" "$RUNNER_TEMP/build.log" 2>/dev/null | sort -u | head -80
-            echo "----- full test log -----"
+            echo "----- full test build log -----"
             cat "$RUNNER_TEMP/test.log" 2>/dev/null
+            echo "----- xctest run log -----"
+            cat "$RUNNER_TEMP/xctest.log" 2>/dev/null
             echo "----- latest crash report -----"
             CRASH=$(ls -t ~/Library/Logs/DiagnosticReports/*.ips /Library/Logs/DiagnosticReports/*.ips 2>/dev/null | head -1)
             if [ -n "$CRASH" ]; then echo "file: $CRASH"; head -c 30000 "$CRASH"; else echo "no crash report found"; fi
