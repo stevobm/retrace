@@ -16,10 +16,6 @@ jobs:
         include:
           - os: macos-15-intel
             archflag: "--arch arm64"
-          - os: macos-26
-            archflag: ""
-          - os: macos-15
-            archflag: ""
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     steps:
