@@ -1,47 +1,108 @@
 swift-driver version: 1.120.5 Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)
-Target: x86_64-apple-macosx15.0
+Target: arm64-apple-macosx15.0
 Xcode 16.4
 Build version 16F6
 DEVELOPER_DIR=
 ----- unique errors -----
------ last 40 lines -----
-[903/941] Compiling Retrace StorageSettingsView.swift
-[904/941] Compiling Retrace TagManagementSettingsView.swift
-[905/941] Compiling Retrace SettingsCard.swift
-[906/941] Compiling Retrace SettingsDefaults.swift
-[907/941] Compiling Retrace SettingsSearchEntry.swift
-[908/941] Compiling Retrace SettingsSearchField.swift
-[909/941] Compiling Retrace SettingsSearchOverlay.swift
-[910/941] Compiling Retrace SettingsShortcutCaptureField.swift
-[911/941] Compiling Retrace SettingsSidebar.swift
-[912/941] Compiling Retrace SettingsTab.swift
-[913/941] Compiling Retrace SettingsView.swift
-[914/941] Compiling Retrace resource_bundle_accessor.swift
-[915/941] Compiling Retrace DashboardWindowController.swift
-[916/941] Compiling Retrace MiniLineGraphView.swift
-[917/941] Compiling Retrace SystemMonitorView.swift
-[918/941] Compiling Retrace SystemMonitorWindowController.swift
-[919/941] Compiling Retrace FeedbackCompression.swift
-[920/941] Compiling Retrace FeedbackCrashCompaction.swift
-[921/941] Compiling Retrace FeedbackDiagnosticsCollector.swift
-[922/941] Compiling Retrace FeedbackDiagnosticsPresentation.swift
-[923/941] Compiling Retrace FeedbackExportIO.swift
-[924/941] Compiling Retrace FeedbackFormView.swift
-[925/941] Compiling Retrace FeedbackLogSnapshotter.swift
-[926/941] Compiling Retrace FeedbackModels.swift
-[927/941] Compiling Retrace FeedbackService.swift
-[928/941] Compiling Retrace FeedbackSubmissionExport.swift
-[929/941] Compiling Retrace FeedbackSubmissionTransport.swift
-[930/941] Compiling Retrace CommentComposerChrome.swift
-[931/941] Compiling Retrace CommentContextPreviewCard.swift
-[932/941] Compiling Retrace FullscreenFrameView.swift
-[933/941] Compiling Retrace PIPThumbnailView.swift
-[934/941] Compiling Retrace ScrollCaptureView.swift
-[935/941] Compiling Retrace SearchFilterBar.swift
-[936/941] Compiling Retrace SimpleTimelineView.swift
-[937/941] Compiling Retrace SpotlightSearchOverlay.swift
-[938/941] Compiling Retrace StandaloneCommentComposerWindowController.swift
+----- test log (last 60 lines) -----
+[80/116] Compiling RetraceTests DateJumpFrameIDFallbackTests.swift
+[81/116] Compiling RetraceTests DateJumpPlayheadRelativeParsingTests.swift
+[82/116] Compiling RetraceTests DateJumpRelativeDayAnchoringTests.swift
+[83/116] Compiling RetraceTests DateJumpTimeOnlyParsingTests.swift
+[84/116] Compiling RetraceTests PinnedDisplayPresentationTests.swift
+[85/116] Compiling RetraceTests TimelineBlockNavigationTests.swift
+[86/116] Compiling RetraceTests TimelineBoundaryNewerFallbackTests.swift
+[87/116] Compiling RetraceTests TimelineBoundaryOlderFallbackTests.swift
+[88/116] Compiling RetraceTests TimelineCoordinatorVisibilityDecisionTests.swift
+[89/116] Compiling RetraceTests TimelineCopyFeedbackTests.swift
+[90/116] Compiling RetraceTests TimelineFilteredEmptyStateTests.swift
+[91/116] Compiling RetraceTests TimelineFocusRestoreDecisionTests.swift
+[92/116] Compiling RetraceTests TimelineHeadlessPrerenderStateTests.swift
+[93/116] Compiling RetraceTests TimelineKeyboardShortcutDecisionTests.swift
+[94/116] Compiling RetraceTests TimelineNavigationShortcutDecisionTests.swift
+[95/116] Compiling RetraceTests TimelinePositionRecoveryHintTests.swift
+[96/116] Compiling RetraceTests TimelineProcessingStatusRefreshConcurrencyTests.swift
+[97/116] Compiling RetraceTests TimelineRecentTapeDecisionTests.swift
+[98/116] Compiling RetraceTests TimelineRefreshTrimRegressionTests.swift
+[99/116] Emitting module StorageTests
+/Users/runner/work/retrace/retrace/Storage/Tests/HEVCEncoderTests.swift:130:53: warning: non-sendable result type 'CVPixelBuffer' (aka 'CVBuffer') cannot be sent from actor-isolated context in call to instance method 'makePixelBuffer(from:)'; this is an error in the Swift 6 language mode
+128 |                     bytesPerRow: bytesPerRow
+129 |                 )
+130 |                 let pixelBuffer = try await encoder.makePixelBuffer(from: frame)
+    |                                                     `- warning: non-sendable result type 'CVPixelBuffer' (aka 'CVBuffer') cannot be sent from actor-isolated context in call to instance method 'makePixelBuffer(from:)'; this is an error in the Swift 6 language mode
+131 |                 let timestamp = CMTime(seconds: Double(i), preferredTimescale: 600)
+132 |                 try await encoder.encode(pixelBuffer: pixelBuffer, timestamp: timestamp)
+
+CoreVideo.CVBuffer:1:14: note: class 'CVBuffer' does not conform to the 'Sendable' protocol
+1 | public class CVBuffer : _CFObject {
+  |              `- note: class 'CVBuffer' does not conform to the 'Sendable' protocol
+2 | }
+
+/Users/runner/work/retrace/retrace/Storage/Tests/HEVCEncoderTests.swift:227:42: warning: non-sendable result type 'CVPixelBuffer' (aka 'CVBuffer') cannot be sent from actor-isolated context in call to instance method 'makePixelBuffer(from:)'; this is an error in the Swift 6 language mode
+225 |             let frame2 = createTestFrame(width: 1280, height: 720, value: UInt8(i * 20 + 10))
+226 | 
+227 |             let pb1 = try await encoder1.makePixelBuffer(from: frame1)
+    |                                          `- warning: non-sendable result type 'CVPixelBuffer' (aka 'CVBuffer') cannot be sent from actor-isolated context in call to instance method 'makePixelBuffer(from:)'; this is an error in the Swift 6 language mode
+228 |             let pb2 = try await encoder2.makePixelBuffer(from: frame2)
+229 | 
+
+CoreVideo.CVBuffer:1:14: note: class 'CVBuffer' does not conform to the 'Sendable' protocol
+1 | public class CVBuffer : _CFObject {
+  |              `- note: class 'CVBuffer' does not conform to the 'Sendable' protocol
+2 | }
+
+/Users/runner/work/retrace/retrace/Storage/Tests/HEVCEncoderTests.swift:228:42: warning: non-sendable result type 'CVPixelBuffer' (aka 'CVBuffer') cannot be sent from actor-isolated context in call to instance method 'makePixelBuffer(from:)'; this is an error in the Swift 6 language mode
+226 | 
+227 |             let pb1 = try await encoder1.makePixelBuffer(from: frame1)
+228 |             let pb2 = try await encoder2.makePixelBuffer(from: frame2)
+    |                                          `- warning: non-sendable result type 'CVPixelBuffer' (aka 'CVBuffer') cannot be sent from actor-isolated context in call to instance method 'makePixelBuffer(from:)'; this is an error in the Swift 6 language mode
+229 | 
+230 |             let timestamp = CMTime(value: Int64(i) * 20, timescale: 600)
+
+CoreVideo.CVBuffer:1:14: note: class 'CVBuffer' does not conform to the 'Sendable' protocol
+1 | public class CVBuffer : _CFObject {
+  |              `- note: class 'CVBuffer' does not conform to the 'Sendable' protocol
+2 | }
+
+error: fatalError
+----- build log (last 40 lines) -----
+ 47 |  NSUserDefaults can be observed using Key-Value Observing for any key stored in it. Using NSKeyValueObservingOptionPrior to observe changes from other processes or devices will behave as though NSKeyValueObservingOptionPrior was not specified.
+ 48 |  */
+ 49 | @interface NSUserDefaults : NSObject {
+    |            `- note: class 'UserDefaults' does not conform to the 'Sendable' protocol
+ 50 | @private
+ 51 |     id _kvo_;
+
+/Users/runner/work/retrace/retrace/UI/ViewModels/SearchViewModel.swift:794:72: warning: implicit capture of 'privacyDefaults' requires that 'UserDefaults' conforms to 'Sendable'; this is an error in the Swift 6 language mode
+ 792 |         let token = epoch.current
+ 793 |         PreviewCacheDiskWorker.shared.enqueueThumbnail(image, to: Self.diskThumbnailURL(for: key), allowed: {
+ 794 |             epoch.matches(token) && !PhraseRedactionMode.isEnabled(in: privacyDefaults)
+     |                                                                        `- warning: implicit capture of 'privacyDefaults' requires that 'UserDefaults' conforms to 'Sendable'; this is an error in the Swift 6 language mode
+ 795 |         }, trim: Self.thumbnailTrimPolicy)
+ 796 |     }
+
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSUserDefaults.h:49:12: note: class 'UserDefaults' does not conform to the 'Sendable' protocol
+ 47 |  NSUserDefaults can be observed using Key-Value Observing for any key stored in it. Using NSKeyValueObservingOptionPrior to observe changes from other processes or devices will behave as though NSKeyValueObservingOptionPrior was not specified.
+ 48 |  */
+ 49 | @interface NSUserDefaults : NSObject {
+    |            `- note: class 'UserDefaults' does not conform to the 'Sendable' protocol
+ 50 | @private
+ 51 |     id _kvo_;
+
+/Users/runner/work/retrace/retrace/UI/ViewModels/SimpleTimelineViewModel.swift:7359:49: warning: non-sendable result type 'NSImage?' cannot be sent from nonisolated context in call to static method 'loadTimelineDiskFrameBufferPreviewImage(for:logPrefix:)'; this is an error in the Swift 6 language mode
+ 7357 |         }
+ 7358 | 
+ 7359 |         if let diskBufferedPreview = await Self.loadTimelineDiskFrameBufferPreviewImage(
+      |                                                 `- warning: non-sendable result type 'NSImage?' cannot be sent from nonisolated context in call to static method 'loadTimelineDiskFrameBufferPreviewImage(for:logPrefix:)'; this is an error in the Swift 6 language mode
+ 7360 |             for: frameID,
+ 7361 |             logPrefix: "[Comments]"
+
+Swift.Optional:1:21: note: generic enum 'Optional' does not conform to the 'Sendable' protocol
+1 | @frozen public enum Optional<Wrapped> : ~Copyable where Wrapped : ~Copyable {
+  |                     `- note: generic enum 'Optional' does not conform to the 'Sendable' protocol
+2 |     case none
+3 |     case some(Wrapped)
 [938/941] Write Objects.LinkFileList
 [939/941] Linking Retrace
 [940/941] Applying Retrace
-Build complete! (631.84s)
+Build complete! (202.47s)
