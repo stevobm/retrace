@@ -30,13 +30,13 @@ jobs:
           ARCHFLAG: ${{ matrix.archflag }}
         run: |
           set -o pipefail
-          swift build $ARCHFLAG --build-system native 2>&1 | tee "$RUNNER_TEMP/build.log" | tail -40
+          swift build $ARCHFLAG 2>&1 | tee "$RUNNER_TEMP/build.log" | tail -40
 
       - name: Stage Retrace Dev.app bundle
         env:
           ARCHFLAG: ${{ matrix.archflag }}
         run: |
-          BIN_PATH="$(swift build -c debug --show-bin-path $ARCHFLAG --build-system native)"
+          BIN_PATH="$(swift build -c debug --show-bin-path $ARCHFLAG)"
           STAGE="$RUNNER_TEMP/retrace-dev-stage"
           mkdir -p "$STAGE"
           python3 - "$PWD" "$BIN_PATH" "$STAGE" ".build" <<'PY'
@@ -118,6 +118,8 @@ jobs:
             cat "$RUNNER_TEMP/test.log" 2>/dev/null
             echo "----- xctest run log -----"
             cat "$RUNNER_TEMP/xctest.log" 2>/dev/null
+            echo "----- generated resource accessor -----"
+            find "$GITHUB_WORKSPACE/.build" -name "resource_bundle_accessor.swift" 2>/dev/null | head -1 | xargs -I{} sh -c 'echo "file: {}"; cat "{}"'
             echo "----- latest crash report -----"
             CRASH=$(ls -t ~/Library/Logs/DiagnosticReports/*.ips /Library/Logs/DiagnosticReports/*.ips 2>/dev/null | head -1)
             if [ -n "$CRASH" ]; then echo "file: $CRASH"; head -c 30000 "$CRASH"; else echo "no crash report found"; fi
