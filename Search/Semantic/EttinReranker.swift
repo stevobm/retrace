@@ -8,7 +8,7 @@ public final class EttinReranker: TextReranking, @unchecked Sendable {
 
     private static var resourceBundle: Bundle {
         #if SWIFT_PACKAGE
-        return Bundle.module
+        return Bundle.retraceSearch
         #else
         return Bundle(for: BundleMarker.self)
         #endif
@@ -46,7 +46,7 @@ public final class EttinReranker: TextReranking, @unchecked Sendable {
 
     public init(pythonURL: URL, modelPath: String, requestTimeout: TimeInterval = 10) throws {
         #if SWIFT_PACKAGE
-        let bundle = Bundle.module
+        let bundle = Bundle.retraceSearch
         #else
         let bundle = Bundle(for: BundleMarker.self)
         #endif

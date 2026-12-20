@@ -201,8 +201,8 @@ private actor InPageURLInstructionImageLoader {
         }
 
 #if SWIFT_PACKAGE
-        if let image = Bundle.module.image(forResource: imageName) {
-            Log.info("[SettingsView] Loaded \(logName) via Bundle.module.image(forResource:)", category: .ui)
+        if let image = Bundle.retraceUI.image(forResource: imageName) {
+            Log.info("[SettingsView] Loaded \(logName) via Bundle.retraceUI.image(forResource:)", category: .ui)
             return image
         }
 #endif
@@ -222,7 +222,7 @@ private actor InPageURLInstructionImageLoader {
         }
 
 #if SWIFT_PACKAGE
-        let moduleResourcePath = Bundle.module.resourcePath ?? ""
+        let moduleResourcePath = Bundle.retraceUI.resourcePath ?? ""
         let moduleCandidates: [(label: String, path: String)] = [
             ("module/\(fileName)", "\(moduleResourcePath)/\(fileName)"),
             ("module/Assets.xcassets/\(assetName).imageset/\(fileName)", "\(moduleResourcePath)/Assets.xcassets/\(assetName).imageset/\(fileName)")

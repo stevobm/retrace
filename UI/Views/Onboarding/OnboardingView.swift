@@ -2398,8 +2398,8 @@ public struct OnboardingView: View {
         }
 
 #if SWIFT_PACKAGE
-        if let image = Bundle.module.image(forResource: imageName) {
-            Log.info("\(logContext) Loaded CreatorProfile via Bundle.module.image(forResource:)", category: .ui)
+        if let image = Bundle.retraceUI.image(forResource: imageName) {
+            Log.info("\(logContext) Loaded CreatorProfile via Bundle.retraceUI.image(forResource:)", category: .ui)
             return image
         }
 #endif
@@ -2420,7 +2420,7 @@ public struct OnboardingView: View {
         }
 
 #if SWIFT_PACKAGE
-        let moduleResourcePath = Bundle.module.resourcePath ?? ""
+        let moduleResourcePath = Bundle.retraceUI.resourcePath ?? ""
         let moduleCandidates: [(label: String, path: String)] = [
             ("module/CreatorProfile.png", "\(moduleResourcePath)/CreatorProfile.png"),
             ("module/haseab.png", "\(moduleResourcePath)/haseab.png"),
