@@ -32,7 +32,7 @@ jobs:
           set -o pipefail
           swift build $ARCHFLAG 2>&1 | tee "$RUNNER_TEMP/build.log" | tail -40
 
-      - name: Stage Retrace Dev.app bundle
+      - name: Stage Retrace.app bundle
         env:
           ARCHFLAG: ${{ matrix.archflag }}
         run: |
@@ -44,7 +44,7 @@ jobs:
           python3 - "$PWD" "$BIN_PATH" "$STAGE" ".build" <<'PY'
           import pathlib, plistlib, re, shutil, subprocess, sys
           root, binaries, stage, build_root = map(pathlib.Path, sys.argv[1:])
-          contents = stage/'Retrace Dev.app'/'Contents'
+          contents = stage/'Retrace.app'/'Contents'
           (contents/'MacOS').mkdir(parents=True)
           (contents/'Resources').mkdir()
           (contents/'Frameworks').mkdir()
@@ -52,21 +52,15 @@ jobs:
           (contents/'Library'/'LaunchAgents').mkdir()
           shutil.copy2(binaries/'RetraceCLI', contents/'MacOS'/'RetraceCLI')
           shutil.copy2(binaries/'RetraceCrashRecoveryHelper', contents/'Library'/'Helpers'/'RetraceCrashRecoveryHelper')
-          shutil.copy2(binaries/'Retrace', contents/'MacOS'/'Retrace Dev')
+          shutil.copy2(binaries/'Retrace', contents/'MacOS'/'Retrace')
           for name in ['Retrace_Retrace.bundle', 'Retrace_Search.bundle']:
               shutil.copytree(binaries/name, contents/'Resources'/name, symlinks=True)
-              # Older SwiftPM accessors (<=6.1) look next to the .app bundle, not in
-              # Contents/Resources; copy to both so every toolchain variant resolves.
-              shutil.copytree(binaries/name, stage/'Retrace Dev.app'/name, symlinks=True)
           # Surface the UI target's localization tables at the app Resources root so
           # SwiftUI main-bundle lookups and Shared's L10n resolve them.
           for lproj in (contents/'Resources'/'Retrace_Retrace.bundle').rglob('*.lproj'):
               shutil.copytree(lproj, contents/'Resources'/lproj.name, dirs_exist_ok=True)
           shutil.copy2(root/'THIRD_PARTY_NOTICES.md', contents/'Resources'/'THIRD_PARTY_NOTICES.md')
-          launch = plistlib.loads((root/'UI/LaunchAgents/io.retrace.app.crash-recovery.plist').read_bytes())
-          launch['Label'] = 'io.retrace.app.dev.crash-recovery'
-          launch['MachServices'] = {'io.retrace.app.dev.crash-recovery': True}
-          (contents/'Library/LaunchAgents/io.retrace.app.dev.crash-recovery.plist').write_bytes(plistlib.dumps(launch))
+          shutil.copy2(root/'UI/LaunchAgents/io.retrace.app.crash-recovery.plist', contents/'Library/LaunchAgents/io.retrace.app.crash-recovery.plist')
           shutil.copy2(root/'AppIcon.icns', contents/'Resources'/'AppIcon.icns')
           framework = next((build_root/'artifacts').rglob('Sparkle.framework'))
           shutil.copytree(framework, contents/'Frameworks'/'Sparkle.framework', symlinks=True)
@@ -75,27 +69,27 @@ jobs:
           project = (root/'project.yml').read_text()
           version = re.search(r'MARKETING_VERSION:\s*"?([^"\s]+)', project).group(1)
           build = re.search(r'CURRENT_PROJECT_VERSION:\s*"?([^"\s]+)', project).group(1)
-          info.update(CFBundleIdentifier='io.retrace.app.dev', CFBundleExecutable='Retrace Dev',
-                      CFBundleName='Retrace Dev', CFBundleDisplayName='Retrace Dev', CFBundlePackageType='APPL',
+          info.update(CFBundleIdentifier='io.retrace.app', CFBundleExecutable='Retrace',
+                      CFBundleName='Retrace', CFBundleDisplayName='Retrace', CFBundlePackageType='APPL',
                       CFBundleShortVersionString=version, CFBundleVersion=build, CFBundleIconFile='AppIcon',
-                      RetraceIsDevBuild=True, SUEnableAutomaticChecks=False, SUAutomaticallyUpdate=False,
+                      SUEnableAutomaticChecks=False, SUAutomaticallyUpdate=False,
                       RetraceGitBranch=subprocess.check_output(['git','branch','--show-current'],text=True).strip(),
                       RetraceGitCommit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
-                      CFBundleURLTypes=[{'CFBundleURLName':'io.retrace.app.dev','CFBundleURLSchemes':['retrace-dev']}])
+                      CFBundleURLTypes=[{'CFBundleURLName':'io.retrace.app','CFBundleURLSchemes':['retrace']}])
           with (contents/'Info.plist').open('wb') as f: plistlib.dump(info,f)
           PY
-          install_name_tool -add_rpath @executable_path/../Frameworks "$STAGE/Retrace Dev.app/Contents/MacOS/Retrace Dev"
-          install_name_tool -add_rpath @executable_path/../Frameworks "$STAGE/Retrace Dev.app/Contents/MacOS/RetraceCLI"
-          codesign --force --deep --sign - "$STAGE/Retrace Dev.app"
-          codesign --verify --deep "$STAGE/Retrace Dev.app"
-            cd "$STAGE" && ditto -c -k --keepParent "Retrace Dev.app" "$GITHUB_WORKSPACE/Retrace-Dev-app-${{ matrix.os }}.zip"
+          install_name_tool -add_rpath @executable_path/../Frameworks "$STAGE/Retrace.app/Contents/MacOS/Retrace"
+          install_name_tool -add_rpath @executable_path/../Frameworks "$STAGE/Retrace.app/Contents/MacOS/RetraceCLI"
+          codesign --force --deep --sign - "$STAGE/Retrace.app"
+          codesign --verify --deep "$STAGE/Retrace.app"
+            cd "$STAGE" && ditto -c -k --keepParent "Retrace.app" "$GITHUB_WORKSPACE/Retrace-app-${{ matrix.os }}.zip"
           } 2>&1 | tee "$RUNNER_TEMP/stage.log"
 
       - name: Upload app artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Retrace-Dev-app-${{ matrix.os }}
-          path: Retrace-Dev-app-${{ matrix.os }}.zip
+          name: Retrace-app-${{ matrix.os }}
+          path: Retrace-app-${{ matrix.os }}.zip
           retention-days: 90
 
       # NOTE: swift build --build-tests gets silently killed mid-compile on
