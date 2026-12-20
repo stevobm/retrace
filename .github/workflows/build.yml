@@ -99,7 +99,7 @@ jobs:
       - name: Run localization tests (host arch)
         run: |
           set -o pipefail
-          swift test --filter LocalizationManagerTests --build-system native 2>&1 | tee "$RUNNER_TEMP/test.log" | tail -30
+          swift test --filter LocalizationManagerTests --disable-swift-testing --build-system native 2>&1 | tee "$RUNNER_TEMP/test.log" | tail -30
 
       - name: Record build failure to branch
         if: failure()
