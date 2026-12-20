@@ -57,6 +57,9 @@ jobs:
           shutil.copy2(binaries/'Retrace', contents/'MacOS'/'Retrace Dev')
           for name in ['Retrace_Retrace.bundle', 'Retrace_Search.bundle']:
               shutil.copytree(binaries/name, contents/'Resources'/name, symlinks=True)
+              # Older SwiftPM accessors (<=6.1) look next to the .app bundle, not in
+              # Contents/Resources; copy to both so every toolchain variant resolves.
+              shutil.copytree(binaries/name, stage/'Retrace Dev.app'/name, symlinks=True)
           # Surface the UI target's localization tables at the app Resources root so
           # SwiftUI main-bundle lookups and Shared's L10n resolve them.
           for lproj in (contents/'Resources'/'Retrace_Retrace.bundle').rglob('*.lproj'):
