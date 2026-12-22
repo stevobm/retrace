@@ -1198,7 +1198,7 @@ public struct DashboardView: View {
                         .transition(.opacity)
                 }
 
-                Text(recordingIndicatorLabel)
+                Text(recordingIndicatorLabel.l10nKey)
                     .font(.retraceCaptionMedium)
                     .foregroundColor(.retraceSecondary)
                     .contentTransition(.interpolate)
@@ -1784,7 +1784,7 @@ public struct DashboardView: View {
                         HStack(spacing: 6) {
                             Image(systemName: "calendar")
                                 .font(.retraceCaption2Medium)
-                            Text(rangeControlLabel)
+                            Text(rangeControlLabel.l10nKey)
                                 .font(.retraceCaptionMedium)
                         }
                         .foregroundColor(.retraceSecondary)
@@ -2054,11 +2054,11 @@ public struct DashboardView: View {
             }
 
             VStack(spacing: 8) {
-                Text(copy.title)
+                Text(copy.title.l10nKey)
                     .font(.retraceHeadline)
                     .foregroundColor(.retracePrimary)
 
-                Text(copy.message)
+                Text(copy.message.l10nKey)
                     .font(.retraceCallout)
                     .foregroundColor(.retraceSecondary)
                     .multilineTextAlignment(.center)
@@ -2426,7 +2426,7 @@ private struct UnexpectedRecordingStopBanner: View {
                 .foregroundColor(.orange)
                 .font(.retraceTitle3)
 
-            Text(messageText)
+            Text(messageText.l10nKey)
                 .font(.retraceCaption)
                 .foregroundColor(.primary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -2541,7 +2541,7 @@ private struct CrashReportBanner: View {
                 .foregroundColor(.orange)
                 .font(.retraceTitle3)
 
-            Text(messageText)
+            Text(messageText.l10nKey)
                 .font(.retraceCaption)
                 .foregroundColor(.primary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -2605,7 +2605,7 @@ private struct CrashRecoveryStatusBanner: View {
                 .foregroundColor(.orange)
                 .font(.retraceTitle3)
 
-            Text(state.messageText)
+            Text(state.messageText.l10nKey)
                 .font(.retraceCaption)
                 .foregroundColor(.primary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -2743,7 +2743,7 @@ private struct StorageHealthBanner: View {
                 .foregroundColor(accentColor)
                 .font(.retraceTitle3)
 
-            Text(state.messageText)
+            Text(state.messageText.l10nKey)
                 .font(.retraceCaption)
                 .foregroundColor(.primary)
                 .fixedSize(horizontal: false, vertical: true)

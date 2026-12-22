@@ -234,7 +234,7 @@ public struct TimelineTapeView: View {
 
             // Gap duration text with background
             if let gapText = block.formattedGapBefore {
-                Text(gapText)
+                Text(gapText.l10nKey)
                     .font(.system(size: 10 * TimelineScaleFactor.current, weight: .medium))
                     .foregroundColor(.white.opacity(0.6))
                     .padding(.horizontal, 6 * TimelineScaleFactor.current)
@@ -1185,7 +1185,7 @@ struct CurrentAppBadge: View {
                         // Animated button content pinned to right edge (expands left)
                         HStack(spacing: 8) {
                             if shouldShowExpanded {
-                                Text(expandedLabel)
+                                Text(expandedLabel.l10nKey)
                                     .font(.system(size: 14, weight: .medium))
                                     .foregroundColor(.white)
                                     .transition(.opacity.combined(with: .scale(scale: 0.8)))
@@ -1460,7 +1460,7 @@ struct FilterButton: View {
         }
         .overlay(alignment: .bottom) {
             if !viewModel.activeQuickFilters.isEmpty {
-                Text(viewModel.activeQuickFilterLabel)
+                Text(viewModel.activeQuickFilterLabel.l10nKey)
                     .font(.system(size: 11, weight: .medium))
                     .foregroundColor(.white)
                     .padding(.horizontal, 8)

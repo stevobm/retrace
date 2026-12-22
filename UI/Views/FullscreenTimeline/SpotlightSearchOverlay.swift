@@ -1001,7 +1001,7 @@ public struct SpotlightSearchOverlay: View {
             Image(systemName: icon)
                 .font(.system(size: 8, weight: .semibold))
                 .foregroundColor(tint)
-            Text(text)
+            Text(text.l10nKey)
                 .font(.system(size: 11, weight: .medium))
                 .foregroundColor(tint)
                 .lineLimit(1)

@@ -92,7 +92,7 @@ struct StandaloneQuickCommentView: View {
                     composerSection
 
                     if let messageText = viewModel.messageText {
-                        Text(messageText)
+                        Text(messageText.l10nKey)
                             .font(.system(size: 11, weight: .medium))
                             .foregroundColor(viewModel.messageIsError ? .orange : .retraceSecondary)
                     }
@@ -208,7 +208,7 @@ struct StandaloneQuickCommentView: View {
                         .foregroundColor(footerAddTagIconColor)
                 }
 
-                Text(footerAddTagLabel)
+                Text(footerAddTagLabel.l10nKey)
                     .font(.system(size: 12, weight: .semibold))
                     .lineLimit(1)
                     .truncationMode(.tail)

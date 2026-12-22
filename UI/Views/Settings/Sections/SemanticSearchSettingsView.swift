@@ -75,7 +75,7 @@ struct SemanticSearchSettingsCard: View {
                 }
 
                 if let statusText = model.statusText {
-                    Text(statusText)
+                    Text(statusText.l10nKey)
                         .font(.retraceCaption2)
                         .foregroundColor(.retraceSecondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -84,7 +84,7 @@ struct SemanticSearchSettingsCard: View {
                 if let errorMessage = model.errorMessage {
                     Button("Retry preparation") { model.retryPreparation() }
                         .font(.retraceCaption)
-                    Text(errorMessage)
+                    Text(errorMessage.l10nKey)
                         .font(.retraceCaption2)
                         .foregroundColor(.red)
                         .fixedSize(horizontal: false, vertical: true)

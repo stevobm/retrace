@@ -632,7 +632,7 @@ public struct FeedbackFormView: View {
             HStack(spacing: 5) {
                 Image(systemName: type.icon)
                     .font(.system(size: 11, weight: .medium))
-                Text(type.shortLabel)
+                Text(type.shortLabel.l10nKey)
                     .font(.system(size: 11, weight: .medium))
                     .lineLimit(1)
             }
@@ -718,7 +718,7 @@ public struct FeedbackFormView: View {
                     )
 
                 if viewModel.description.isEmpty {
-                    Text(viewModel.feedbackType.placeholder)
+                    Text(viewModel.feedbackType.placeholder.l10nKey)
                         .font(.retraceCaption)
                         .foregroundColor(.retraceSecondary.opacity(0.5))
                         .padding(14)
@@ -892,12 +892,12 @@ public struct FeedbackFormView: View {
 
                     VStack(alignment: .leading, spacing: 4) {
                         HStack(spacing: 8) {
-                            Text(section.title)
+                            Text(section.title.l10nKey)
                                 .font(.system(size: 11, weight: .semibold))
                                 .foregroundColor(.retracePrimary)
 
                             if let countSummary = section.countSummary {
-                                Text(countSummary)
+                                Text(countSummary.l10nKey)
                                     .font(.system(size: 9, weight: .medium))
                                     .foregroundColor(.retraceSecondary.opacity(0.82))
                                     .padding(.horizontal, 6)
@@ -1099,7 +1099,7 @@ public struct FeedbackFormView: View {
             Image(systemName: "exclamationmark.triangle.fill")
                 .font(.retraceCallout)
                 .foregroundColor(.retraceDanger)
-            Text(message)
+            Text(message.l10nKey)
                 .font(.retraceCaptionMedium)
                 .foregroundColor(.retraceDanger)
             Spacer()
@@ -1235,7 +1235,7 @@ public struct FeedbackFormView: View {
                     .multilineTextAlignment(.center)
 
                 Group {
-                    Text(viewModel.submissionDetail)
+                    Text(viewModel.submissionDetail.l10nKey)
                         .id(viewModel.submissionStage)
                         .transition(.opacity.combined(with: .move(edge: .bottom)))
                 }
@@ -1277,12 +1277,12 @@ public struct FeedbackFormView: View {
             }
 
             VStack(spacing: 8) {
-                Text(viewModel.submissionFailureTitle)
+                Text(viewModel.submissionFailureTitle.l10nKey)
                     .font(.retraceMediumNumber)
                     .foregroundColor(.retracePrimary)
                     .multilineTextAlignment(.center)
 
-                Text(viewModel.submissionFailureDetail)
+                Text(viewModel.submissionFailureDetail.l10nKey)
                     .font(.retraceBodyMedium)
                     .foregroundColor(.retraceSecondary)
                     .multilineTextAlignment(.center)
@@ -1440,7 +1440,7 @@ public struct FeedbackFormView: View {
            let linkURL = presentation.linkURL {
             VStack(spacing: 14) {
                 if let callToActionTitle = presentation.callToActionTitle {
-                    Text(callToActionTitle)
+                    Text(callToActionTitle.l10nKey)
                         .font(.retraceCaptionMedium)
                         .foregroundColor(.retraceSecondary)
                 }
@@ -1449,7 +1449,7 @@ public struct FeedbackFormView: View {
                     HStack(spacing: 8) {
                         Image(systemName: presentation.linkSymbolName ?? "message.fill")
                             .font(.retraceCallout)
-                        Text(linkTitle)
+                        Text(linkTitle.l10nKey)
                             .font(.retraceCalloutMedium)
                     }
                     .foregroundColor(.white)

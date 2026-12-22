@@ -259,7 +259,7 @@ struct ContextMenuRow: View {
                     .foregroundColor(foregroundColor)
                     .frame(width: RetraceMenuStyle.iconFrameWidth)
 
-                Text(title)
+                Text(title.l10nKey)
                     .font(RetraceMenuStyle.font)
                     .foregroundColor(foregroundColor)
                     .lineLimit(1)

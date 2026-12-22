@@ -356,7 +356,7 @@ extension SettingsView {
                         .font(.retraceMediumNumber)
                         .foregroundColor(.retracePrimary)
 
-                    Text(shellViewModel.selectedTab.description)
+                    Text(shellViewModel.selectedTab.description.l10nKey)
                         .font(.retraceCaptionMedium)
                         .foregroundColor(.retraceSecondary)
                 }

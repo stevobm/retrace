@@ -569,7 +569,7 @@ public struct SystemMonitorView: View {
 
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 6) {
-                    Text(model.metricTitle)
+                    Text(model.metricTitle.l10nKey)
                         .font(.retraceCaption)
                         .foregroundColor(.retraceSecondary)
                     Text("·")
@@ -610,7 +610,7 @@ public struct SystemMonitorView: View {
                             .font(.retraceCaption2)
                             .foregroundColor(.retraceSecondary.opacity(0.7))
                     } else {
-                        Text(model.completedLabel)
+                        Text(model.completedLabel.l10nKey)
                             .font(.retraceCaption2)
                             .foregroundColor(.retraceSecondary.opacity(0.7))
                     }
@@ -627,7 +627,7 @@ public struct SystemMonitorView: View {
                         Text("\(activeCount)")
                             .font(.system(size: 14, weight: .semibold, design: .rounded))
                             .foregroundColor(model.activeTint)
-                        Text(activeLabel)
+                        Text(activeLabel.l10nKey)
                             .font(.retraceCaption2)
                             .foregroundColor(.retraceSecondary.opacity(0.7))
                     }
@@ -643,7 +643,7 @@ public struct SystemMonitorView: View {
                             Text("\(model.pendingCount)")
                                 .font(.system(size: 14, weight: .semibold, design: .rounded))
                                 .foregroundColor(model.pendingTint)
-                            Text(model.pendingLabel)
+                            Text(model.pendingLabel.l10nKey)
                                 .font(.retraceCaption2)
                                 .foregroundColor(.retraceSecondary.opacity(0.7))
                         }
@@ -660,10 +660,10 @@ public struct SystemMonitorView: View {
                    let etaText = model.etaText,
                    let etaSuffixText = model.etaSuffixText {
                     HStack(spacing: 4) {
-                        Text(etaText)
+                        Text(etaText.l10nKey)
                             .font(.system(size: 14, weight: .semibold, design: .rounded))
                             .foregroundColor(.retracePrimary)
-                        Text(etaSuffixText)
+                        Text(etaSuffixText.l10nKey)
                             .font(.retraceCaption2)
                             .foregroundColor(.retraceSecondary.opacity(0.7))
                     }
@@ -1138,7 +1138,7 @@ struct ActivityBarChart: View {
                                 .frame(width: separatorWidth)
 
                             // Backlog label
-                            Text(backlogLabel)
+                            Text(backlogLabel.l10nKey)
                                 .foregroundColor(pendingTint.opacity(0.7))
                                 .frame(width: backlogWidth)
                         }

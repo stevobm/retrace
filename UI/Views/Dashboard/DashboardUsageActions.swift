@@ -142,10 +142,10 @@ struct DashboardUsageConfirmationView: View {
             }
 
             if let errorText {
-                Text(errorText).font(.retraceCaption).foregroundColor(.retraceDanger).textSelection(.enabled)
+                Text(errorText.l10nKey).font(.retraceCaption).foregroundColor(.retraceDanger).textSelection(.enabled)
             }
             if let resultText {
-                Text(resultText).font(.retraceCaption).foregroundColor(.retraceSuccess)
+                Text(resultText.l10nKey).font(.retraceCaption).foregroundColor(.retraceSuccess)
             }
 
             Divider().overlay(Color.white.opacity(0.08))

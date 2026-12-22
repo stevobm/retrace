@@ -1835,7 +1835,7 @@ public struct OnboardingView: View {
             Image(systemName: icon)
                 .font(.retraceCaption2)
                 .foregroundColor(color)
-            Text(text)
+            Text(text.l10nKey)
                 .font(.retraceBody)
                 .foregroundColor(.retracePrimary)
         }

@@ -219,7 +219,7 @@ struct SmarterSearchMonitorCard: View {
             HStack {
                 Label("Smarter Search", systemImage: "sparkle.magnifyingglass").font(.retraceCalloutBold)
                 Spacer()
-                Text(model.preparationTitle)
+                Text(model.preparationTitle.l10nKey)
                     .font(.retraceCaption2).foregroundColor(.retraceAccent)
             }
             Divider().background(Color.retraceBorder)

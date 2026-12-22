@@ -663,7 +663,7 @@ public struct SimpleTimelineView: View {
                                 .font(.system(size: 13, weight: .semibold))
                                 .foregroundColor(.orange.opacity(0.95))
 
-                            Text(undoMessage)
+                            Text(undoMessage.l10nKey)
                                 .font(.system(size: 13, weight: .semibold))
                                 .foregroundColor(.white.opacity(0.92))
                                 .lineLimit(1)
@@ -3935,7 +3935,7 @@ struct RedactionTooltipOverlay: View {
     private func tooltipLabel(
         for state: SimpleTimelineViewModel.PhraseLevelRedactionTooltipState
     ) -> some View {
-        Text(state.tooltipText)
+        Text(state.tooltipText.l10nKey)
             .font(TimelineHoverTooltipStyle.font)
             .foregroundColor(tooltipForegroundColor(for: state))
             .lineLimit(1)
@@ -9137,7 +9137,7 @@ struct CommentSubmenu: View {
         CommentChromeSectionCard(cornerRadius: sectionCornerRadius) {
             VStack(alignment: .leading, spacing: 12) {
                 HStack(spacing: 8) {
-                    Text(threadCountLabel)
+                    Text(threadCountLabel.l10nKey)
                         .font(.system(size: 12, weight: .semibold))
                         .foregroundColor(.retraceSecondary)
                 }
@@ -9156,7 +9156,7 @@ struct CommentSubmenu: View {
                         Image(systemName: "exclamationmark.triangle.fill")
                             .font(.system(size: 12, weight: .semibold))
                             .foregroundColor(.retraceDanger.opacity(0.9))
-                        Text(loadError)
+                        Text(loadError.l10nKey)
                             .font(.system(size: 12, weight: .medium))
                             .foregroundColor(.retraceSecondary)
                     }
@@ -9392,7 +9392,7 @@ struct CommentSubmenu: View {
                     Image(systemName: "exclamationmark.triangle.fill")
                         .font(.system(size: 12, weight: .semibold))
                         .foregroundColor(.retraceDanger.opacity(0.9))
-                    Text(loadError)
+                    Text(loadError.l10nKey)
                         .font(.system(size: 12, weight: .medium))
                         .foregroundColor(.retraceSecondary)
                 }
@@ -9542,7 +9542,7 @@ struct CommentSubmenu: View {
                     Image(systemName: "exclamationmark.triangle.fill")
                         .font(.system(size: 12, weight: .semibold))
                         .foregroundColor(.retraceDanger.opacity(0.9))
-                    Text(searchError)
+                    Text(searchError.l10nKey)
                         .font(.system(size: 12, weight: .medium))
                         .foregroundColor(.retraceSecondary)
                 }
@@ -9946,13 +9946,13 @@ struct CommentSubmenu: View {
                 }
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(rowHeaderLabel)
+                    Text(rowHeaderLabel.l10nKey)
                         .font(.system(size: 11, weight: .semibold))
                         .foregroundColor(.retracePrimary.opacity(0.95))
                         .lineLimit(1)
 
                     if let rowHeaderSubtitle {
-                        Text(rowHeaderSubtitle)
+                        Text(rowHeaderSubtitle.l10nKey)
                             .font(.system(size: 10, weight: .medium))
                             .foregroundColor(.retraceSecondary.opacity(0.82))
                             .lineLimit(1)
