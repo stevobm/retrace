@@ -237,7 +237,7 @@ struct ModernPermissionRow: View {
                             .fill(Color.retraceSuccess)
                             .frame(width: 8, height: 8)
 
-                        Text(status.rawValue)
+                        Text(status.rawValue.l10nKey)
                             .font(.retraceCaptionMedium)
                             .foregroundColor(.retraceSuccess)
                     }
@@ -520,7 +520,7 @@ struct FontStylePicker: View {
                                 .font(.system(size: 11, weight: .semibold, design: style.design))
                                 .foregroundColor(selection == style ? .retracePrimary : .retraceSecondary)
 
-                            Text(style.description)
+                            Text(style.description.l10nKey)
                                 .font(.system(size: 10, weight: .regular, design: style.design))
                                 .foregroundColor(.retraceSecondary)
                                 .lineLimit(1)
@@ -642,7 +642,7 @@ struct PauseReminderDelayPicker: View {
     var body: some View {
         HStack(spacing: 6) {
             ForEach(options, id: \.minutes) { option in
-                Text(option.label)
+                Text(option.label.l10nKey)
                     .font(selectedMinutes == option.minutes ? .retraceCalloutBold : .retraceCalloutMedium)
                     .foregroundColor(selectedMinutes == option.minutes ? .retracePrimary : .retraceSecondary)
                     .frame(maxWidth: .infinity)

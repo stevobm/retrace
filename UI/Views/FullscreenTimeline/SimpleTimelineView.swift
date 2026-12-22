@@ -8231,7 +8231,7 @@ struct RightClickOverlay: ViewModifier {
                     target.onToggleReveal = monitorState.onRedactionRevealToggle
 
                     let menu = NSMenu()
-                    let title = tooltipState.title
+                    let title = L10n.string(tooltipState.title)
                     let toggleItem = NSMenuItem(
                         title: title,
                         action: #selector(RedactionMenuTarget.toggleRevealAction(_:)),

@@ -144,7 +144,7 @@ extension SettingsView {
                 }
                 .frame(width: 32, height: 32)
 
-                Text(tab.rawValue)
+                Text(tab.rawValue.l10nKey)
                     .font(isSelected ? .retraceCalloutBold : .retraceCalloutMedium)
                     .foregroundColor(isSelected ? .retracePrimary : .retraceSecondary)
 

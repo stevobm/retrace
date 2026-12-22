@@ -121,7 +121,7 @@ extension SettingsView {
                                             Image(systemName: entry.tab.icon)
                                                 .font(.system(size: 10))
                                                 .foregroundStyle(entry.tab.gradient)
-                                            Text(entry.breadcrumb)
+                                            Text(entry.breadcrumb.l10nKey)
                                                 .font(.retraceCaption2)
                                                 .foregroundColor(.retraceSecondary)
 

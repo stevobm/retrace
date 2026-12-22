@@ -211,7 +211,7 @@ extension SettingsView {
                                     .font(.retraceCalloutMedium)
                                     .foregroundColor(.retracePrimary)
                                 Spacer()
-                                Text(processingLevelDisplayText)
+                                Text(processingLevelDisplayText.l10nKey)
                                     .font(.retraceCalloutBold)
                                     .foregroundColor(.white)
                                     .padding(.horizontal, 12)
@@ -270,7 +270,7 @@ extension SettingsView {
                                     .font(.system(size: 9, weight: .medium))
                                     .foregroundColor(.retraceSecondary.opacity(0.5))
                                 Spacer()
-                                Text(processingLevelSummary)
+                                Text(processingLevelSummary.l10nKey)
                                     .font(.system(size: 9, weight: .medium))
                                     .foregroundColor(.retraceSecondary.opacity(0.5))
                             }

@@ -331,7 +331,7 @@ extension SettingsView {
                             .font(.retraceCalloutMedium)
                             .foregroundColor(.retracePrimary)
                         Spacer()
-                        Text(dashboardAppUsageViewModeSelection.displayName)
+                        Text(dashboardAppUsageViewModeSelection.displayName.l10nKey)
                             .font(.retraceCalloutBold)
                             .foregroundColor(.white)
                             .padding(.horizontal, 12)
@@ -344,7 +344,7 @@ extension SettingsView {
                         selection: dashboardAppUsageViewModeBinding,
                         options: DashboardAppUsageViewModeSetting.allCases
                     ) { option in
-                        Text(option.shortLabel)
+                        Text(option.shortLabel.l10nKey)
                     }
 
                     HStack {
@@ -387,7 +387,7 @@ extension SettingsView {
                             .font(.retraceCalloutMedium)
                             .foregroundColor(.retracePrimary)
                         Spacer()
-                        Text(scrubbingAnimationDisplayText)
+                        Text(scrubbingAnimationDisplayText.l10nKey)
                             .font(.retraceCalloutBold)
                             .foregroundColor(.white)
                             .padding(.horizontal, 12)
@@ -402,7 +402,7 @@ extension SettingsView {
                         }
 
                     HStack {
-                        Text(scrubbingAnimationDescriptionText)
+                        Text(scrubbingAnimationDescriptionText.l10nKey)
                             .font(.retraceCaption2)
                             .foregroundColor(.retraceSecondary.opacity(0.7))
 
@@ -449,7 +449,7 @@ extension SettingsView {
                     ModernSlider(value: $scrollSensitivity, range: 0.1...1.0, step: 0.05)
 
                     HStack {
-                        Text(scrollSensitivityDescriptionText)
+                        Text(scrollSensitivityDescriptionText.l10nKey)
                             .font(.retraceCaption2)
                             .foregroundColor(.retraceSecondary.opacity(0.7))
 
@@ -482,7 +482,7 @@ extension SettingsView {
                             .font(.retraceCalloutMedium)
                             .foregroundColor(.retracePrimary)
                         Spacer()
-                        Text(timelineScrollOrientation.displayName)
+                        Text(timelineScrollOrientation.displayName.l10nKey)
                             .font(.retraceCalloutBold)
                             .foregroundColor(.white)
                             .padding(.horizontal, 12)
@@ -495,11 +495,11 @@ extension SettingsView {
                         selection: $timelineScrollOrientation,
                         options: TimelineScrollOrientation.allCases
                     ) { option in
-                        Text(option.shortLabel)
+                        Text(option.shortLabel.l10nKey)
                     }
 
                     HStack {
-                        Text(timelineScrollOrientation.description)
+                        Text(timelineScrollOrientation.description.l10nKey)
                             .font(.retraceCaption2)
                             .foregroundColor(.retraceSecondary.opacity(0.7))
 
