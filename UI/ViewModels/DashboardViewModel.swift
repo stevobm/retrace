@@ -145,18 +145,19 @@ struct StorageHealthBannerState: Equatable {
         "\(severity.rawValue)|\(shouldStop)"
     }
 
+    @MainActor
     var messageText: String {
         let availableText = String(format: "%.2f", availableGB)
 
         if shouldStop {
-            return "Recording is interrupted because storage is critically low (\(availableText) GB free). Free up disk space; recording will retry automatically."
+            return L10n.format("Recording is interrupted because storage is critically low (%@ GB free). Free up disk space; recording will retry automatically.", availableText)
         }
 
         switch severity {
         case .warning:
-            return "Storage is running low (\(availableText) GB free). Free space soon to avoid interrupted recording."
+            return L10n.format("Storage is running low (%@ GB free). Free space soon to avoid interrupted recording.", availableText)
         case .critical:
-            return "Storage is critically low (\(availableText) GB free). Recording may be interrupted until space is freed."
+            return L10n.format("Storage is critically low (%@ GB free). Recording may be interrupted until space is freed.", availableText)
         }
     }
 }
@@ -2480,10 +2481,10 @@ public struct AppUsageData: Identifiable {
     }
 
     /// Display label for the unique item count (e.g. "42 websites" or "15 tabs")
+    @MainActor
     public var uniqueItemLabel: String {
-        let itemType = isBrowser ? "website" : "tab"
         let plural = uniqueItemCount == 1 ? "" : "s"
-        return "\(uniqueItemCount) \(itemType)\(plural)"
+        return L10n.format(isBrowser ? "%lld website%@" : "%lld tab%@", uniqueItemCount, plural)
     }
 }
 

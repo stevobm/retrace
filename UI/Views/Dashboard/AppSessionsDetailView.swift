@@ -319,17 +319,18 @@ struct AppSessionsDetailView: View {
 
     // MARK: - Formatting Helpers
 
+    @MainActor
     private func formatDuration(_ duration: TimeInterval) -> String {
         let hours = Int(duration) / 3600
         let minutes = (Int(duration) % 3600) / 60
         let seconds = Int(duration) % 60
 
         if hours > 0 {
-            return "\(hours)h \(minutes)m"
+            return L10n.format("%dh %dm", hours, minutes)
         } else if minutes > 0 {
-            return "\(minutes)m \(seconds)s"
+            return L10n.format("%dm %ds", minutes, seconds)
         } else {
-            return "\(seconds)s"
+            return L10n.format("%ds", seconds)
         }
     }
 

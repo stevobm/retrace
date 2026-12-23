@@ -163,7 +163,7 @@ struct DashboardUsageConfirmationView: View {
                             do {
                                 resultText = try await viewModel.applyUsageAction(plan)
                             } catch {
-                                errorText = "The action could not finish. Some segments may have changed. Close this dialog and try again. \(error.localizedDescription)"
+                                errorText = L10n.string("The action could not finish. Some segments may have changed. Close this dialog and try again.") + " " + error.localizedDescription
                                 self.plan = nil // Never retry a partially completed batch with stale IDs.
                             }
                             isApplying = false
@@ -171,7 +171,7 @@ struct DashboardUsageConfirmationView: View {
                     } label: {
                         HStack(spacing: 6) {
                             if isApplying { ProgressView().controlSize(.small) }
-                            Text(isApplying ? "Working…" : "\(request.action.title) segments")
+                            Text(isApplying ? L10n.string("Working…") : L10n.string("\(request.action.title) segments"))
                         }
                     }
                     .buttonStyle(.borderedProminent)

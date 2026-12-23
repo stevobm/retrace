@@ -652,6 +652,7 @@ struct ProcessMemorySummaryCard: View {
         return Bundle.main.bundlePath
     }
 
+    @MainActor
     private func formatWindowDuration(_ seconds: TimeInterval) -> String {
         let clamped = max(0, Int(seconds.rounded()))
         let hours = clamped / 3600
@@ -661,16 +662,16 @@ struct ProcessMemorySummaryCard: View {
 
         if hours > 0 {
             if remainingMinutes == 0 {
-                return "\(hours)h"
+                return L10n.format("%lldh", hours)
             }
-            return "\(hours)h \(remainingMinutes)m"
+            return L10n.format("%dh %dm", hours, remainingMinutes)
         }
         if minutes == 0 {
-            return "\(remainingSeconds)s"
+            return L10n.format("%ds", remainingSeconds)
         }
         if remainingSeconds == 0 {
-            return "\(minutes)m"
+            return L10n.format("%lldm", minutes)
         }
-        return "\(minutes)m \(remainingSeconds)s"
+        return L10n.format("%dm %ds", minutes, remainingSeconds)
     }
 }

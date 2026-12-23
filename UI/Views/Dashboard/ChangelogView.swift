@@ -139,7 +139,7 @@ struct ChangelogView: View {
                 .font(.system(size: 30, weight: .medium))
                 .foregroundColor(.retraceAccent)
 
-            Text(updaterManager.changelogIsRefreshing ? "Refreshing changelog..." : "No changelog entries yet")
+            Text((updaterManager.changelogIsRefreshing ? "Refreshing changelog..." : "No changelog entries yet").l10nKey)
                 .font(.retraceHeadline)
                 .foregroundColor(.retracePrimary)
 

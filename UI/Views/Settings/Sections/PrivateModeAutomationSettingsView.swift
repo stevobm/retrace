@@ -92,7 +92,7 @@ extension SettingsView {
                             Image(systemName: "arrow.clockwise")
                                 .font(.system(size: 10))
                         }
-                        Text(isRefreshingPrivateModeAutomationTargets ? "Refreshing..." : "Refresh Browser List")
+                        Text((isRefreshingPrivateModeAutomationTargets ? "Refreshing..." : "Refresh Browser List").l10nKey)
                             .font(.retraceCaption2)
                     }
                     .foregroundColor(.white.opacity(0.8))
@@ -102,7 +102,7 @@ extension SettingsView {
             }
 
             if hasDeniedTargets || hasNeedsConsentTargets {
-                Text(hasDeniedTargets ? "One or more browsers are currently denied." : "At least one browser still needs Allow.")
+                Text((hasDeniedTargets ? "One or more browsers are currently denied." : "At least one browser still needs Allow.").l10nKey)
                     .font(.retraceCaption2)
                     .foregroundColor(hasDeniedTargets ? .retraceDanger : .retraceWarning)
             }
@@ -198,10 +198,10 @@ extension SettingsView {
                     HStack(spacing: 6) {
                         ProgressView()
                             .controlSize(.small)
-                        Text(buttonBusyTitle)
+                        Text(buttonBusyTitle.l10nKey)
                     }
                 } else {
-                    Text(buttonTitle)
+                    Text(buttonTitle.l10nKey)
                 }
             }
             .font(.retraceCaption2Bold)

@@ -156,7 +156,7 @@ extension SettingsView {
                                 Image(systemName: currentPowerSource == .ac ? "bolt.fill" : "battery.50")
                                     .foregroundColor(currentPowerSource == .ac ? .green : .orange)
                                     .font(.system(size: 14))
-                                Text(currentPowerSource == .ac ? "On AC power - processing OCR" : "On battery - OCR queued")
+                                Text((currentPowerSource == .ac ? "On AC power - processing OCR" : "On battery - OCR queued").l10nKey)
                                     .font(.retraceCaption2)
                                     .foregroundColor(.retraceSecondary)
                             }
@@ -171,7 +171,7 @@ extension SettingsView {
                                 Image(systemName: isLowPowerModeEnabled ? "leaf.fill" : "leaf")
                                     .foregroundColor(isLowPowerModeEnabled ? .orange : .green)
                                     .font(.system(size: 14))
-                                Text(isLowPowerModeEnabled ? "Low Power Mode is on - OCR queued" : "Low Power Mode is off - processing OCR")
+                                Text((isLowPowerModeEnabled ? "Low Power Mode is on - OCR queued" : "Low Power Mode is off - processing OCR").l10nKey)
                                     .font(.retraceCaption2)
                                     .foregroundColor(.retraceSecondary)
                             }
@@ -356,7 +356,7 @@ extension SettingsView {
                                             .lineLimit(1)
                                             .fixedSize(horizontal: true, vertical: false)
                                         // Include/Exclude indicator
-                                        Text(ocrAppFilterMode == .onlyTheseApps ? "only" : "skip")
+                                        Text((ocrAppFilterMode == .onlyTheseApps ? "only" : "skip").l10nKey)
                                             .font(.system(size: 9, weight: .medium))
                                             .foregroundColor(ocrAppFilterMode == .onlyTheseApps ? .green : .orange)
                                         Button(action: {
@@ -384,7 +384,7 @@ extension SettingsView {
                             HStack(spacing: 6) {
                                 Image(systemName: "plus.circle.fill")
                                     .font(.system(size: 14))
-                                Text(ocrFilteredApps.isEmpty ? "Add apps to filter" : "Add more apps")
+                                Text((ocrFilteredApps.isEmpty ? "Add apps to filter" : "Add more apps").l10nKey)
                                     .font(.retraceCaption2Medium)
                             }
                             .foregroundColor(.retraceAccent)
@@ -419,9 +419,9 @@ extension SettingsView {
                                 Image(systemName: ocrAppFilterMode == .onlyTheseApps ? "checkmark.circle" : "minus.circle")
                                     .font(.system(size: 11))
                                     .foregroundColor(ocrAppFilterMode == .onlyTheseApps ? .green : .orange)
-                                Text(ocrAppFilterMode == .onlyTheseApps
-                                     ? "OCR runs only for these apps"
-                                     : "OCR skipped for these apps")
+                                Text((ocrAppFilterMode == .onlyTheseApps
+                                      ? "OCR runs only for these apps"
+                                      : "OCR skipped for these apps").l10nKey)
                                     .font(.retraceCaption2)
                                     .foregroundColor(.retraceSecondary.opacity(0.8))
                             }
@@ -460,13 +460,13 @@ extension SettingsView {
                 .frame(width: 18)
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(isPluggedInMaxPriorityActive ? "Currently processing at Max" : "Not currently processing at Max")
+                Text((isPluggedInMaxPriorityActive ? "Currently processing at Max" : "Not currently processing at Max").l10nKey)
                     .font(.retraceCaption2Medium)
                     .foregroundColor(.retracePrimary)
                 Text(
                     isPluggedInMaxPriorityActive
-                        ? "Your Mac is connected to power, so OCR is temporarily using Max. Your saved unplugged priority is \(savedProcessingLevelDisplayText)."
-                        : "This override is enabled, but your Mac is not connected to power. OCR is currently using your saved \(savedProcessingLevelDisplayText) priority."
+                        ? L10n.format("Your Mac is connected to power, so OCR is temporarily using Max. Your saved unplugged priority is %@.", L10n.string(savedProcessingLevelDisplayText))
+                        : L10n.format("This override is enabled, but your Mac is not connected to power. OCR is currently using your saved %@ priority.", L10n.string(savedProcessingLevelDisplayText))
                 )
                 .font(.retraceCaption2)
                 .foregroundColor(.retraceSecondary)

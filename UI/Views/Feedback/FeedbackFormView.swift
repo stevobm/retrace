@@ -750,7 +750,7 @@ public struct FeedbackFormView: View {
                     toggleDiagnosticsDetail()
                 }) {
                     HStack(spacing: 4) {
-                        Text(viewModel.showDiagnosticsDetail ? "Hide" : "Details")
+                        Text((viewModel.showDiagnosticsDetail ? "Hide" : "Details").l10nKey)
                             .font(.retraceCaption2Medium)
                         Image(systemName: viewModel.showDiagnosticsDetail ? "chevron.up" : "chevron.down")
                             .font(.retraceTinyBold)
@@ -915,7 +915,7 @@ public struct FeedbackFormView: View {
 
                     Spacer(minLength: 8)
 
-                    Text(isIncluded ? "Included" : "Excluded")
+                    Text((isIncluded ? "Included" : "Excluded").l10nKey)
                         .font(.system(size: 9, weight: .semibold))
                         .foregroundColor(isIncluded ? .retraceAccent : .retraceSecondary.opacity(0.72))
                         .padding(.horizontal, 6)
@@ -1190,7 +1190,7 @@ public struct FeedbackFormView: View {
                     if viewModel.isExporting {
                         SpinnerView(size: 12, lineWidth: 2, color: .white)
                     }
-                    Text(viewModel.isExporting ? "Preparing..." : "Download .json.gz")
+                    Text((viewModel.isExporting ? "Preparing..." : "Download .json.gz").l10nKey)
                         .font(.system(size: 11, weight: .semibold))
                 }
                 .foregroundColor(.white)
@@ -1295,7 +1295,7 @@ public struct FeedbackFormView: View {
                         if viewModel.isExporting {
                             SpinnerView(size: 14, lineWidth: 2, color: .white)
                         }
-                        Text(viewModel.isExporting ? "Preparing..." : "Download .json.gz")
+                        Text((viewModel.isExporting ? "Preparing..." : "Download .json.gz").l10nKey)
                             .font(.retraceCalloutBold)
                     }
                     .foregroundColor(.white)
@@ -1395,11 +1395,11 @@ public struct FeedbackFormView: View {
             .offset(y: successTextOffset * -0.35)
 
             VStack(spacing: 8) {
-                Text(viewModel.completionPresentation?.title ?? "Feedback Sent!")
+                Text((viewModel.completionPresentation?.title ?? "Feedback Sent!").l10nKey)
                     .font(.retraceMediumNumber)
                     .foregroundColor(.retracePrimary)
 
-                Text(viewModel.completionPresentation?.detail ?? "Thanks for helping improve Retrace.")
+                Text((viewModel.completionPresentation?.detail ?? "Thanks for helping improve Retrace.").l10nKey)
                     .font(.retraceBodyMedium)
                     .foregroundColor(.retraceSecondary)
                     .multilineTextAlignment(.center)

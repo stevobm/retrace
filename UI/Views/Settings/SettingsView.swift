@@ -272,9 +272,10 @@ public struct SettingsView: View {
         SettingsDefaults.rewindCutoffDate.formatted(date: .long, time: .omitted)
     }
 
+    @MainActor
     var customRewindCutoffWarningText: String {
         let formattedCutoff = rewindCutoffDateSelection.formatted(date: .abbreviated, time: .omitted)
-        return "When Rewind data is enabled, any native Retrace data before \(formattedCutoff) will not be available."
+        return L10n.format("When Rewind data is enabled, any native Retrace data before %@ will not be available.", formattedCutoff)
     }
 
     // Permission states
@@ -467,8 +468,8 @@ public struct SettingsView: View {
         }
         .alert(item: $pendingMasterKeyFeature) { feature in
             Alert(
-                title: Text(feature.setupPromptTitle),
-                message: Text(feature.setupPromptMessage),
+                title: Text(feature.setupPromptTitle.l10nKey),
+                message: Text(feature.setupPromptMessage.l10nKey),
                 primaryButton: .default(Text(isCreatingMasterKey ? "Creating..." : "Create Master Key")) {
                     createMasterKeyForPendingFeature(feature)
                 },

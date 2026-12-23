@@ -16,7 +16,7 @@ struct PermissionBanner: View {
                 .font(.retraceTitle3)
 
             // Message
-            Text(message)
+            Text(message.l10nKey)
                 .font(.retraceCaption)
                 .foregroundColor(.primary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -25,7 +25,7 @@ struct PermissionBanner: View {
 
             // Action button
             Button(action: action) {
-                Text(actionTitle)
+                Text(actionTitle.l10nKey)
                     .font(.retraceCaption2Medium)
                     .foregroundColor(.white)
                     .padding(.horizontal, 12)

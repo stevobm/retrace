@@ -118,7 +118,7 @@ struct MilestoneCelebrationView: View {
             VStack(spacing: 8) {
                 if milestone == .tenHours {
                     // Simple title for 10h
-                    Text(milestone.title)
+                    Text(milestone.title.l10nKey)
                         .font(.system(size: 40, weight: .bold, design: .rounded))
                         .foregroundColor(.retracePrimary)
                         .opacity(showTitle ? 1 : 0)
@@ -147,7 +147,7 @@ struct MilestoneCelebrationView: View {
                     }
 
                     // Title appears after icon
-                    Text(milestone.title)
+                    Text(milestone.title.l10nKey)
                         .font(.system(size: 40, weight: .bold, design: .rounded))
                         .foregroundColor(.retracePrimary)
                         .opacity(showTitle ? 1 : 0)
@@ -169,7 +169,7 @@ struct MilestoneCelebrationView: View {
                 profileSection
 
                 // Personal message
-                Text(milestone.message)
+                Text(milestone.message.l10nKey)
                     .font(.retraceBody)
                     .foregroundColor(.retracePrimary)
                     .lineSpacing(6)

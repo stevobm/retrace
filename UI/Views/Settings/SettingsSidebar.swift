@@ -352,7 +352,7 @@ extension SettingsView {
                 }
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(shellViewModel.selectedTab.rawValue)
+                    Text(shellViewModel.selectedTab.rawValue.l10nKey)
                         .font(.retraceMediumNumber)
                         .foregroundColor(.retracePrimary)
 

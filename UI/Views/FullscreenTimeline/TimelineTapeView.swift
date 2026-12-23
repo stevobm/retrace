@@ -1087,7 +1087,7 @@ private struct SpeedOptionRow: View {
 
     var body: some View {
         Button(action: action) {
-            Text(label)
+            Text(label.l10nKey)
                 .font(.system(size: 11, weight: isSelected ? .bold : .medium, design: .monospaced))
                 .foregroundColor(isSelected || isHovering ? .white : .white.opacity(0.6))
                 .frame(width: 40, height: 22)
@@ -1620,7 +1620,7 @@ struct SearchButton: View {
                     .font(.system(size: TimelineScaleFactor.fontCaption, weight: .medium))
                     .foregroundColor(hasSearchQuery ? .white.opacity(0.9) : (isHovering ? .white.opacity(0.9) : .white.opacity(0.5)))
 
-                Text(displayText)
+                Text(displayText.l10nKey)
                     .font(.system(size: TimelineScaleFactor.fontCaption, weight: .regular))
                     .foregroundColor(hasSearchQuery ? .white.opacity(0.9) : (isHovering ? .white.opacity(0.8) : .white.opacity(0.4)))
                     .lineLimit(1)
@@ -1787,7 +1787,7 @@ struct InstantTooltip: ViewModifier {
             .zIndex(isVisible ? 1 : 0)
             .overlay(alignment: alignment) {
                 if isVisible {
-                    Text(text)
+                    Text(text.l10nKey)
                         .font(TimelineHoverTooltipStyle.font)
                         .foregroundColor(.white)
                         .lineLimit(1)

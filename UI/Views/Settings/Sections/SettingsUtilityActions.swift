@@ -12,18 +12,19 @@ import Carbon
 import UniformTypeIdentifiers
 
 extension SettingsView {
+    @MainActor
     func retentionDisplayTextFor(_ days: Int) -> String {
         switch days {
-        case 0: return "Forever"
-        case 3: return "3 days"
-        case 7: return "1 week"
-        case 14: return "2 weeks"
-        case 30: return "1 month"
-        case 60: return "2 months"
-        case 90: return "3 months"
-        case 180: return "6 months"
-        case 365: return "1 year"
-        default: return "\(days) days"
+        case 0: return L10n.string("Forever")
+        case 3: return L10n.string("3 days")
+        case 7: return L10n.string("1 week")
+        case 14: return L10n.string("2 weeks")
+        case 30: return L10n.string("1 month")
+        case 60: return L10n.string("2 months")
+        case 90: return L10n.string("3 months")
+        case 180: return L10n.string("6 months")
+        case 365: return L10n.string("1 year")
+        default: return L10n.format("%lld days", days)
         }
     }
 

@@ -160,17 +160,18 @@ public struct SessionIndicator: View {
         return formatter.string(from: date)
     }
 
+    @MainActor
     private func formatDuration(_ duration: TimeInterval) -> String {
         let hours = Int(duration) / 3600
         let minutes = Int(duration) / 60 % 60
         let seconds = Int(duration) % 60
 
         if hours > 0 {
-            return String(format: "%dh %dm", hours, minutes)
+            return L10n.format("%dh %dm", hours, minutes)
         } else if minutes > 0 {
-            return String(format: "%dm %ds", minutes, seconds)
+            return L10n.format("%dm %ds", minutes, seconds)
         } else {
-            return String(format: "%ds", seconds)
+            return L10n.format("%ds", seconds)
         }
     }
 }
@@ -183,7 +184,7 @@ private struct DetailRow: View {
 
     var body: some View {
         HStack(alignment: .top) {
-            Text(label + ":")
+            Text((label + ":").l10nKey)
                 .font(.retraceCaption)
                 .foregroundColor(.retraceSecondary)
                 .frame(width: 70, alignment: .leading)

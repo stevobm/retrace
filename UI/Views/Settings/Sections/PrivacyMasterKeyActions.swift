@@ -459,12 +459,13 @@ extension SettingsView {
         return customRetraceDBLocation != launchedWithRetraceDBPath
     }
 
+    @MainActor
     var retentionConfirmationMessage: String {
         guard let pendingDays = pendingRetentionDays else {
             return ""
         }
         if pendingDays == 0 {
-            return "Are you sure you want to change the retention policy to Forever? All data will be kept indefinitely."
+            return L10n.string("Are you sure you want to change the retention policy to Forever? All data will be kept indefinitely.")
         } else {
             let cutoffDate = Date().addingTimeInterval(-TimeInterval(pendingDays) * 86400)
             let formatter = DateFormatter()
@@ -477,26 +478,23 @@ extension SettingsView {
                         ?? otherAppsForRetention.first(where: { $0.bundleID == bundleID })?.name
                         ?? bundleID
                 }
-                exclusions.append("Apps: \(appNames.joined(separator: ", "))")
+                exclusions.append(L10n.format("Apps: %@", appNames.joined(separator: ", ")))
             }
             if !retentionExcludedTagIds.isEmpty {
                 let tagNames = retentionExcludedTagIds.compactMap { tagId in
                     availableTagsForRetention.first(where: { $0.id.value == tagId })?.name
                 }
                 if !tagNames.isEmpty {
-                    exclusions.append("Tags: \(tagNames.joined(separator: ", "))")
+                    exclusions.append(L10n.format("Tags: %@", tagNames.joined(separator: ", ")))
                 }
             }
             if retentionExcludeHidden {
-                exclusions.append("Hidden items")
+                exclusions.append(L10n.string("Hidden items"))
             }
 
-            var message = "All data before \(formatter.string(from: cutoffDate))"
-            if exclusions.isEmpty {
-                message += " will be deleted."
-            } else {
-                message += " that is not in your exclusions will be deleted.\n\nExclusions:\n• \(exclusions.joined(separator: "\n• "))"
-            }
+            var message = exclusions.isEmpty
+                ? L10n.format("All data before %@ will be deleted.", formatter.string(from: cutoffDate))
+                : L10n.format("All data before %@ that is not in your exclusions will be deleted.\n\nExclusions:\n• %@", formatter.string(from: cutoffDate), exclusions.joined(separator: "\n• "))
 
             return message
         }

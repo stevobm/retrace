@@ -837,7 +837,7 @@ public struct OnboardingView: View {
 
                 VStack(alignment: .leading, spacing: 4) {
                     HStack {
-                        Text(title)
+                        Text(title.l10nKey)
                             .font(.retraceHeadline)
                             .foregroundColor(.retracePrimary)
 
@@ -846,7 +846,7 @@ public struct OnboardingView: View {
                             .foregroundColor(.retraceWarning)
                     }
 
-                    Text(subtitle)
+                    Text(subtitle.l10nKey)
                         .font(.retraceCaption)
                         .foregroundColor(.retraceSecondary)
                 }
@@ -1166,7 +1166,7 @@ public struct OnboardingView: View {
                 if status != nil {
                     automationInlineStatusBadge(for: target)
                 } else {
-                    Text(isRunning ? "Ready to allow" : "Not running")
+                    Text((isRunning ? "Ready to allow" : "Not running").l10nKey)
                         .font(.retraceCaption)
                         .foregroundColor(.retraceSecondary)
                 }
@@ -1277,7 +1277,7 @@ public struct OnboardingView: View {
     }
 
     private func automationInlineStatusBadge(for target: AutomationPreflightTarget) -> some View {
-        Text(automationStatusDescription(for: target))
+        Text(automationStatusDescription(for: target).l10nKey)
             .font(.retraceCaption2)
             .foregroundColor(automationStatusColor(for: target))
             .padding(.horizontal, .spacingS)
@@ -1590,7 +1590,7 @@ public struct OnboardingView: View {
                     .toggleStyle(SwitchToggleStyle(tint: Color.retraceAccent))
                     .labelsHidden()
 
-                Text(launchAtLogin ? "Launch at login enabled" : "Launch at login disabled")
+                Text((launchAtLogin ? "Launch at login enabled" : "Launch at login disabled").l10nKey)
                     .font(.retraceBody)
                     .foregroundColor(launchAtLogin ? .retracePrimary : .retraceSecondary)
             }

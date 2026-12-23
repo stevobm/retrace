@@ -12,9 +12,9 @@ struct PhraseRedactionMethodPicker: View {
                 Text("Permanently redact").tag(PhraseRedactionMode.permanent.rawValue)
             }
             .pickerStyle(.menu)
-            Text(mode == PhraseRedactionMode.permanent.rawValue
+            Text((mode == PhraseRedactionMode.permanent.rawValue
                 ? "Matching text and image regions are removed and cannot be revealed. Applies to newly processed matches; existing recordings keep their current protection."
-                : "Matching regions are scrambled and can be revealed with your master key. Applies to newly processed matches.")
+                : "Matching regions are scrambled and can be revealed with your master key. Applies to newly processed matches.").l10nKey)
                 .font(.caption)
                 .foregroundColor(.secondary)
         }

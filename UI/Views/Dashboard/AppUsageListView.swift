@@ -879,8 +879,9 @@ struct AppUsageListView: View {
         }
     }
 
+    @MainActor
     private func tabCountLabel(_ count: Int) -> String {
-        "\(count) tab\(count == 1 ? "" : "s")"
+        L10n.format("%lld tab%@", count, count == 1 ? "" : "s")
     }
 
     private var loadMoreButton: some View {
@@ -1137,14 +1138,15 @@ struct AppUsageListView: View {
         .padding(.top, 8)
     }
 
+    @MainActor
     private func formatDuration(_ duration: TimeInterval) -> String {
         let hours = Int(duration) / 3600
         let minutes = (Int(duration) % 3600) / 60
 
         if hours > 0 {
-            return "\(hours)h \(minutes)m"
+            return L10n.format("%dh %dm", hours, minutes)
         } else {
-            return "\(minutes)m"
+            return L10n.format("%lldm", minutes)
         }
     }
 }

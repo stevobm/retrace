@@ -573,7 +573,7 @@ struct ColorThemePicker: View {
                     .fill(theme.glowColor)
                     .frame(width: 32, height: 32)
 
-                Text(theme.displayName)
+                Text(theme.displayName.l10nKey)
                     .font(.retraceCaptionBold)
                     .foregroundColor(isSelected ? .retracePrimary : .retraceSecondary)
             }
@@ -600,7 +600,7 @@ struct CaptureIntervalPicker: View {
     var body: some View {
         HStack(spacing: 6) {
             ForEach(Self.intervals, id: \.self) { interval in
-                Text(Self.intervalLabel(interval))
+                Text(Self.intervalLabel(interval).l10nKey)
                     .font(selectedInterval == interval ? .retraceCalloutBold : .retraceCalloutMedium)
                     .foregroundColor(selectedInterval == interval ? .retracePrimary : .retraceSecondary)
                     .frame(maxWidth: .infinity)
@@ -737,7 +737,7 @@ struct RetentionPolicyPicker: View {
 
             HStack(spacing: 0) {
                 ForEach(0..<options.count, id: \.self) { index in
-                    Text(options[index].label)
+                    Text(options[index].label.l10nKey)
                         .font(index == Int(sliderIndex) ? .retraceTinyBold : .retraceTiny)
                         .foregroundColor(index == Int(sliderIndex) ? .retracePrimary : .retraceSecondary)
                         .frame(maxWidth: .infinity)

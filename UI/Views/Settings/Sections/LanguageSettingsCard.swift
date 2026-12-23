@@ -27,7 +27,7 @@ struct LanguageSettingsCard: View {
 
                     Picker("", selection: languageBinding) {
                         ForEach(AppLanguage.allCases, id: \.rawValue) { language in
-                            Text(language.displayName)
+                            Text(language.displayName.l10nKey)
                                 .tag(language)
                         }
                     }

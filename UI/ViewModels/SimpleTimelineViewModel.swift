@@ -1394,7 +1394,7 @@ public class SimpleTimelineViewModel: ObservableObject {
         guard previousSpeed != speed else { return }
 
         playbackSpeed = speed
-        presentTimelineHUDToast(message: "Speed \(speed == 1 ? "1x" : "\(Int(speed))x")")
+        presentTimelineHUDToast(message: L10n.format("Speed %@", speed == 1 ? "1x" : "\(Int(speed))x"))
         if isPlaying {
             // Reschedule timer with new interval
             playbackTimer?.invalidate()

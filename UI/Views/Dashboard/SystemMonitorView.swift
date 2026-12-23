@@ -1859,11 +1859,11 @@ class SystemMonitorViewModel: ObservableObject {
         if minutesRemaining < 1 {
             return "<1m"
         } else if minutesRemaining < 60 {
-            return "\(Int(minutesRemaining))m"
+            return L10n.format("%lldm", Int(minutesRemaining))
         } else {
             let hours = Int(minutesRemaining / 60)
             let mins = Int(minutesRemaining.truncatingRemainder(dividingBy: 60))
-            return "\(hours)h \(mins)m"
+            return L10n.format("%dh %dm", hours, mins)
         }
     }
 

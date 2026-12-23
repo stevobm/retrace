@@ -114,7 +114,7 @@ private struct RetraceAboutPanelView: View {
                     .padding(.top, 28)
 
                 VStack(spacing: 22) {
-                    Text(content.descriptionText)
+                    Text(content.descriptionText.l10nKey)
                         .font(.system(size: 15))
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)

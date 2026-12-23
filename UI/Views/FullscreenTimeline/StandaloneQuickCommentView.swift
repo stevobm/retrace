@@ -184,7 +184,7 @@ struct StandaloneQuickCommentView: View {
                     ProgressView()
                         .controlSize(.small)
                 }
-                Text(viewModel.isSubmittingComment ? "Adding..." : "Add Comment")
+                Text((viewModel.isSubmittingComment ? "Adding..." : "Add Comment").l10nKey)
                     .font(.system(size: 12, weight: .semibold))
             }
         }

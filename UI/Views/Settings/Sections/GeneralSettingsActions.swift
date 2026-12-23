@@ -94,19 +94,26 @@ extension SettingsView {
         )
     }
 
+    @MainActor
     var pauseReminderDisplayText: String {
         if pauseReminderDelayMinutes == 0 {
-            return "Never"
+            return L10n.string("Never")
         } else if pauseReminderDelayMinutes < 60 {
-            return "\(Int(pauseReminderDelayMinutes)) min"
+            return L10n.format("%lld min", Int(pauseReminderDelayMinutes))
         } else {
-            let hours = Int(pauseReminderDelayMinutes / 60)
-            return "\(hours) hr"
+            return L10n.format("%lld hr", Int(pauseReminderDelayMinutes / 60))
         }
     }
 
+    @MainActor
     var captureIntervalDisplayText: String {
-        Self.captureIntervalDisplayText(for: captureIntervalSeconds)
+        if captureIntervalSeconds <= 0 {
+            return L10n.string("None")
+        } else if captureIntervalSeconds >= 60 {
+            return L10n.format("Every %lld min", Int(captureIntervalSeconds / 60))
+        } else {
+            return L10n.format("Every %llds", Int(captureIntervalSeconds))
+        }
     }
 
     static func captureIntervalDisplayText(for captureIntervalSeconds: Double) -> String {
@@ -528,22 +535,23 @@ extension SettingsView {
     }
 
     /// Sensitivity description based on deduplication threshold
+    @MainActor
     var deduplicationSensitivityText: String {
         let threshold = deduplicationThreshold
         if threshold >= 1.0 {
-            return "Records every frame (no deduplication)"
+            return L10n.string("Records every frame (no deduplication)")
         } else if threshold >= 0.9998 {
-            return "Keep the next frame when: a single word changes"
+            return L10n.string("Keep the next frame when: a single word changes")
         } else if threshold >= 0.999 {
-            return "Keep the next frame when: a few words change"
+            return L10n.string("Keep the next frame when: a few words change")
         } else if threshold >= 0.9985 {
-            return "Keep the next frame when: several words change"
+            return L10n.string("Keep the next frame when: several words change")
         } else if threshold >= 0.995 {
-            return "Keep the next frame when: a line changes"
+            return L10n.string("Keep the next frame when: a line changes")
         } else if threshold >= 0.99 {
-            return "Keep the next frame when: multiple lines change"
+            return L10n.string("Keep the next frame when: multiple lines change")
         } else {
-            return "Keep the next frame when: a paragraph changes"
+            return L10n.string("Keep the next frame when: a paragraph changes")
         }
     }
 

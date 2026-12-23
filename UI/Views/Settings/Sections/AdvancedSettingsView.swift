@@ -243,7 +243,7 @@ extension SettingsView {
     @ViewBuilder
     func buildInfoRow(label: String, value: String, fullValue: String? = nil, url: URL? = nil) -> some View {
         HStack(spacing: 8) {
-            Text(label)
+            Text(label.l10nKey)
                 .font(.retraceCaption2)
                 .foregroundColor(.retraceSecondary)
                 .frame(width: 80, alignment: .trailing)

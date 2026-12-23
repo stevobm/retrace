@@ -1210,7 +1210,7 @@ public struct SimpleTimelineView: View {
                 Image(systemName: isFilteredEmptyState ? "line.3.horizontal.decrease.circle" : (viewModel.frames.isEmpty ? "photo.on.rectangle.angled" : "clock"))
                     .font(.retraceDisplay)
                     .foregroundColor(.white.opacity(0.3))
-                Text(isFilteredEmptyState ? "No results for current filters" : (viewModel.frames.isEmpty ? "No frames recorded" : "Frame not ready yet"))
+                Text((isFilteredEmptyState ? "No results for current filters" : (viewModel.frames.isEmpty ? "No frames recorded" : "Frame not ready yet")).l10nKey)
                     .font(.retraceBody)
                     .foregroundColor(.white.opacity(0.5))
                 if isFilteredEmptyState {
@@ -4721,7 +4721,7 @@ struct ZoomActionMenuRow: View {
                     .foregroundColor(isHovering ? RetraceMenuStyle.textColor : RetraceMenuStyle.textColorMuted)
                     .frame(width: RetraceMenuStyle.iconFrameWidth)
 
-                Text(title)
+                Text(title.l10nKey)
                     .font(RetraceMenuStyle.font)
                     .foregroundColor(isHovering ? RetraceMenuStyle.textColor : RetraceMenuStyle.textColorMuted)
 
@@ -7005,7 +7005,7 @@ struct DebugFrameIDBadge: View {
                         .foregroundColor(.white.opacity(0.5))
 
                     if let frame = viewModel.currentFrame {
-                        Text(showCopiedFeedback ? "Copied!" : String(frame.id.value))
+                        Text((showCopiedFeedback ? "Copied!" : String(frame.id.value)).l10nKey)
                             .font(.retraceMonoSmall)
                             .foregroundColor(showCopiedFeedback ? .green : .white)
                     } else {
@@ -7324,7 +7324,7 @@ struct OCRStatusIndicator: View {
                     .font(.retraceTinyMedium)
                     .foregroundColor(statusColor)
 
-                Text(viewModel.ocrStatus.displayText)
+                Text(viewModel.ocrStatus.displayText.l10nKey)
                     .font(.retraceTinyMedium)
                     .foregroundColor(.white.opacity(0.8))
             }
@@ -7362,7 +7362,7 @@ struct DeveloperActionsMenu: View {
                 }
             }) {
                 Label(
-                    showFrameCard ? "Hide Frame Card" : "Show Frame Card",
+                    (showFrameCard ? "Hide Frame Card" : "Show Frame Card").l10nKey,
                     systemImage: "info.square"
                 )
             }
@@ -7384,7 +7384,7 @@ struct DeveloperActionsMenu: View {
                 }
             }) {
                 Label(
-                    showReprocessFeedback ? "Queued" : "Refresh OCR",
+                    (showReprocessFeedback ? "Queued" : "Refresh OCR").l10nKey,
                     systemImage: showReprocessFeedback ? "checkmark" : "arrow.clockwise"
                 )
             }
@@ -7399,7 +7399,7 @@ struct DeveloperActionsMenu: View {
                 }
             }) {
                 Label(
-                    viewModel.showVideoBoundaries ? "Hide Video Placements" : "Show Video Placements",
+                    (viewModel.showVideoBoundaries ? "Hide Video Placements" : "Show Video Placements").l10nKey,
                     systemImage: "film"
                 )
             }
@@ -7411,7 +7411,7 @@ struct DeveloperActionsMenu: View {
                 }
             }) {
                 Label(
-                    viewModel.showSegmentBoundaries ? "Hide Segment Placements" : "Show Segment Placements",
+                    (viewModel.showSegmentBoundaries ? "Hide Segment Placements" : "Show Segment Placements").l10nKey,
                     systemImage: "square.stack.3d.down.forward"
                 )
             }
@@ -7423,7 +7423,7 @@ struct DeveloperActionsMenu: View {
                 }
             }) {
                 Label(
-                    viewModel.showBrowserURLDebugWindow ? "Hide Browser URL Window" : "Show Browser URL Window",
+                    (viewModel.showBrowserURLDebugWindow ? "Hide Browser URL Window" : "Show Browser URL Window").l10nKey,
                     systemImage: "link"
                 )
             }
@@ -7838,17 +7838,17 @@ struct ScrollOrientationHintBanner: View {
                 .foregroundColor(.white.opacity(0.9))
 
             // Message
-            Text(isHorizontal ? "Vertical scrolling detected." : "Horizontal scrolling detected.")
+            Text((isHorizontal ? "Vertical scrolling detected." : "Horizontal scrolling detected.").l10nKey)
                 .font(.retraceCaptionMedium)
                 .foregroundColor(.white.opacity(0.9))
 
-            Text(isHorizontal ? "Timeline is currently set to Left/Right." : "Timeline is currently set to Up/Down.")
+            Text((isHorizontal ? "Timeline is currently set to Left/Right." : "Timeline is currently set to Up/Down.").l10nKey)
                 .font(.retraceCaption)
                 .foregroundColor(.white.opacity(0.7))
 
             // Switch action button
             Button(action: onSwitch) {
-                Text(isHorizontal ? "Switch to Up/Down" : "Switch to Left/Right")
+                Text((isHorizontal ? "Switch to Up/Down" : "Switch to Left/Right").l10nKey)
                     .font(.retraceCaptionMedium)
                     .foregroundColor(.white)
                     .padding(.horizontal, 12)
@@ -8493,7 +8493,7 @@ struct TimelineSegmentContextMenu: View {
                 // Filter submenu shares the tag submenu's hover/click interaction.
                 TimelineMenuButton(
                     icon: "line.3.horizontal.decrease",
-                    title: viewModel.activeQuickFilters.isEmpty ? "Filter" : "Filter: " + viewModel.activeQuickFilterLabel,
+                    title: viewModel.activeQuickFilters.isEmpty ? "Filter" : L10n.format("Filter: %@", viewModel.activeQuickFilterLabel),
                     showChevron: true,
                     onHoverChanged: { hovering in
                         if hovering { openFilterSubmenu() }
@@ -9085,7 +9085,7 @@ struct CommentSubmenu: View {
             Button("Cancel", role: .cancel) {
                 pendingDeleteComment = nil
             }
-            Button(isDeletingComment ? "Deleting..." : "Delete", role: .destructive) {
+            Button((isDeletingComment ? "Deleting..." : "Delete").l10nKey, role: .destructive) {
                 confirmDelete(comment)
             }
             .disabled(isDeletingComment)
@@ -9621,7 +9621,7 @@ struct CommentSubmenu: View {
                                 ProgressView()
                                     .controlSize(.small)
                             }
-                            Text(viewModel.isAddingComment ? "Adding..." : "Add Comment")
+                            Text((viewModel.isAddingComment ? "Adding..." : "Add Comment").l10nKey)
                                 .font(.system(size: 12, weight: .semibold))
                         }
                     }
@@ -9700,8 +9700,9 @@ struct CommentSubmenu: View {
         "Thread (\(viewModel.selectedBlockComments.count))"
     }
 
+    @MainActor
     private var allCommentsCountLabel: String {
-        "All Comments (\(viewModel.commentTimelineRows.count))"
+        L10n.format("All Comments (%lld)", viewModel.commentTimelineRows.count)
     }
 
     private var allCommentsLaunchAnchorComment: SegmentComment? {
@@ -11894,7 +11895,7 @@ struct FilterPanel: View {
                     Button(action: {
                         clearFiltersByResettingAdvancedDrafts()
                     }) {
-                        Text(clearButtonTitle)
+                        Text(clearButtonTitle.l10nKey)
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundColor(.white.opacity(0.7))
                             .frame(maxWidth: .infinity)
@@ -11928,7 +11929,7 @@ struct FilterPanel: View {
                     Button(action: {
                         applyFiltersByCommittingAdvancedDrafts()
                     }) {
-                        Text(applyButtonTitle)
+                        Text(applyButtonTitle.l10nKey)
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundColor(.white)
                             .frame(maxWidth: .infinity)
@@ -12968,7 +12969,7 @@ struct CompactFilterDropdown: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
-            Text(label)
+            Text(label.l10nKey)
                 .font(.system(size: 11, weight: .semibold))
                 .foregroundColor(.white.opacity(0.4))
                 .tracking(0.5)
@@ -12981,7 +12982,7 @@ struct CompactFilterDropdown: View {
                             .font(.system(size: 11))
                             .foregroundColor(isActive ? .white : .white.opacity(0.5))
 
-                        Text(value)
+                        Text(value.l10nKey)
                             .font(.system(size: 12))
                             .foregroundColor(isActive ? .white : .white.opacity(0.9))
                             .lineLimit(1)
@@ -13052,7 +13053,7 @@ struct CompactAppsFilterDropdown: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
-            Text(label)
+            Text(label.l10nKey)
                 .font(.system(size: 11, weight: .semibold))
                 .foregroundColor(.white.opacity(0.4))
                 .tracking(0.5)

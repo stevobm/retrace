@@ -453,7 +453,7 @@ public struct SpotlightSearchOverlay: View {
             // results that are already on screen)
             if viewModel.isSearching || viewModel.isCheckingResults || viewModel.isRefiningResults {
                 SpinnerView(size: 20, lineWidth: 2, color: viewModel.isSearching ? .white : .white.opacity(0.45))
-                    .help(viewModel.isSearching ? "Searching" : (viewModel.isRefiningResults ? "Improving relevance with the local OCR reranker" : "Checking results"))
+                    .help(viewModel.isSearching ? L10n.string("Searching") : (viewModel.isRefiningResults ? L10n.string("Improving relevance with the local OCR reranker") : L10n.string("Checking results")))
                     // Keep search row height stable while loading so filter bar offset does not shift.
                     .frame(
                         width: SpotlightSearchLayoutMetrics.searchControlButtonSize,
@@ -1284,11 +1284,11 @@ public struct SpotlightSearchOverlay: View {
                 .font(.retraceDisplay2)
                 .foregroundColor(.white.opacity(0.3))
 
-            Text(viewModel.hasActiveFilters ? "No results match this query with current filters" : "No results found")
+            Text((viewModel.hasActiveFilters ? "No results match this query with current filters" : "No results found").l10nKey)
                 .font(.retraceBodyMedium)
                 .foregroundColor(.white.opacity(0.6))
 
-            Text(viewModel.hasActiveFilters ? "Try broadening filters or changing your query" : "Try a different search term")
+            Text((viewModel.hasActiveFilters ? "Try broadening filters or changing your query" : "Try a different search term").l10nKey)
                 .font(.retraceCaption)
                 .foregroundColor(.white.opacity(0.4))
 
@@ -1305,7 +1305,7 @@ public struct SpotlightSearchOverlay: View {
 
     private func noResultsActionButton(title: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Text(title)
+            Text(title.l10nKey)
                 .font(.system(size: 11, weight: .semibold))
                 .foregroundColor(.white.opacity(0.92))
                 .padding(.horizontal, 10)

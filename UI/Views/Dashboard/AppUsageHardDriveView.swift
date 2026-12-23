@@ -492,14 +492,15 @@ struct AppUsageHardDriveView: View {
         return items
     }
 
+    @MainActor
     private func formatDuration(_ duration: TimeInterval) -> String {
         let hours = Int(duration) / 3600
         let minutes = (Int(duration) % 3600) / 60
 
         if hours > 0 {
-            return "\(hours)h \(minutes)m"
+            return L10n.format("%dh %dm", hours, minutes)
         } else {
-            return "\(minutes)m"
+            return L10n.format("%lldm", minutes)
         }
     }
 }

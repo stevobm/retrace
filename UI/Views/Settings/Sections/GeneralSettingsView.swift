@@ -561,7 +561,7 @@ extension SettingsView {
         let canClearShortcut = Self.canClearShortcut(shortcut.wrappedValue)
 
         return HStack {
-            Text(label)
+            Text(label.l10nKey)
                 .font(.retraceCaptionMedium)
                 .foregroundColor(.retracePrimary)
 

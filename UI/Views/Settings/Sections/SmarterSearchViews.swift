@@ -74,7 +74,7 @@ struct SmarterSearchConfirmation: View {
                                 }
                                 Divider()
                                 let details = model.storageDetails ?? estimate
-                                estimateRow("Search data", "Up to " + SemanticSearchSettingsModel.bytes(details.vectorBytes + details.databaseAllowanceBytes))
+                                estimateRow("Search data", L10n.format("Up to %@", SemanticSearchSettingsModel.bytes(details.vectorBytes + details.databaseAllowanceBytes)))
                                 Divider()
                                 if let error = model.storageDetailsError {
                                     Text(error).font(.retraceCaption2).foregroundColor(.retraceSecondary)

@@ -973,7 +973,7 @@ public struct DashboardView: View {
                 Image(systemName: icon)
                     .font(.retraceCalloutMedium)
                 if let label = label {
-                    Text(label)
+                    Text(label.l10nKey)
                         .font(.retraceCaptionMedium)
                 }
             }
@@ -1303,7 +1303,7 @@ public struct DashboardView: View {
         var body: some View {
             Button(action: action) {
                 HStack(spacing: 0) {
-                    Text(title)
+                    Text(title.l10nKey)
                         .font(.system(size: 12.5, weight: .medium))
                         .foregroundColor(isHovering ? .white : .white.opacity(0.78))
                     Spacer(minLength: 0)
@@ -1368,7 +1368,7 @@ public struct DashboardView: View {
             StatCardData(
                 icon: "calendar",
                 title: daysRecordedTitle,
-                value: "\(totalDaysValue) days",
+                value: L10n.format("%lld days", totalDaysValue),
                 subtitle: daysRecordedSubtitle
             ),
             StatCardData(
@@ -1446,7 +1446,7 @@ public struct DashboardView: View {
                 }
 
                 VStack(alignment: .leading, spacing: layoutSize.textSpacing) {
-                    Text(title)
+                    Text(title.l10nKey)
                         .font(layoutSize.titleFont)
                         .foregroundColor(.retraceSecondary)
 
@@ -1454,7 +1454,7 @@ public struct DashboardView: View {
                         .font(layoutSize.valueFont)
                         .foregroundColor(.retracePrimary)
 
-                    Text(subtitle)
+                    Text(subtitle.l10nKey)
                         .font(layoutSize.subtitleFont)
                         .foregroundColor(.retraceSecondary.opacity(0.7))
                 }
@@ -1496,9 +1496,10 @@ public struct DashboardView: View {
         }
     }
 
+    @MainActor
     private func formatStoragePerMonth() -> String {
         let dailyData = viewModel.dailyStorageData
-        guard !dailyData.isEmpty else { return "est. 0 GB/month" }
+        guard !dailyData.isEmpty else { return L10n.string("est. 0 GB/month") }
 
         // Estimate based on current loaded daily storage series.
         let totalBytes = dailyData.reduce(0) { $0 + $1.value }
@@ -1506,7 +1507,7 @@ public struct DashboardView: View {
         let bytesPerDay = Double(totalBytes) / Double(daysWithData)
         let bytesPerMonth = bytesPerDay * 30.0
         let gbPerMonth = bytesPerMonth / 1_000_000_000
-        return String(format: "est. %.1f GB/month", gbPerMonth)
+        return L10n.format("est. %.1f GB/month", gbPerMonth)
     }
 
     // MARK: - App Usage Section
@@ -2283,19 +2284,21 @@ public struct DashboardView: View {
 
     // MARK: - Formatting Helpers
 
+    @MainActor
     private func formatTotalTime(_ seconds: TimeInterval) -> String {
         let hours = Int(seconds) / 3600
         let minutes = (Int(seconds) % 3600) / 60
 
         if hours > 0 {
-            return "\(hours)h \(minutes)m"
+            return L10n.format("%dh %dm", hours, minutes)
         } else {
-            return "\(minutes)m"
+            return L10n.format("%lldm", minutes)
         }
     }
 
+    @MainActor
     private func formatRecordedHoursSubtitle(_ seconds: TimeInterval) -> String {
-        guard seconds > 0 else { return "0 hours on Retrace" }
+        guard seconds > 0 else { return L10n.string("0 hours on Retrace") }
 
         let roundedHours = Int((seconds / 3600).rounded())
         let hours = max(0, roundedHours)
@@ -2308,9 +2311,10 @@ public struct DashboardView: View {
         let hoursText = formatter.string(from: NSNumber(value: hours))
             ?? String(hours)
 
-        return "\(hoursText) \(hours == 1 ? "hour" : "hours") on Retrace"
+        return L10n.format(hours == 1 ? "%lld hour on Retrace" : "%lld hours on Retrace", hours)
     }
 
+    @MainActor
     private func formatScreenTimeFromDaily(_ data: [DailyDataPoint]) -> String {
         // Data is in milliseconds, sum and convert to hours/minutes
         let totalMs = data.reduce(0) { $0 + $1.value }
@@ -2319,9 +2323,9 @@ public struct DashboardView: View {
         let minutes = totalMinutes % 60
 
         if hours > 0 {
-            return "\(hours)h \(minutes)m"
+            return L10n.format("%dh %dm", hours, minutes)
         } else {
-            return "\(minutes)m"
+            return L10n.format("%lldm", minutes)
         }
     }
 
@@ -2413,11 +2417,12 @@ private struct UnexpectedRecordingStopBanner: View {
     let onSubmitBugReport: () -> Void
     let onDismiss: () -> Void
 
+    @MainActor
     private var messageText: String {
         let formatter = DateFormatter()
         formatter.dateStyle = .medium
         formatter.timeStyle = .short
-        return "Recording stopped unexpectedly at \(formatter.string(from: state.stoppedAt)). Please submit a bug report."
+        return L10n.format("Recording stopped unexpectedly at %@. Please submit a bug report.", formatter.string(from: state.stoppedAt))
     }
 
     var body: some View {
@@ -2663,11 +2668,12 @@ private struct WALFailureCrashBanner: View {
     let onDetails: () -> Void
     let onDismiss: () -> Void
 
+    @MainActor
     private var messageText: String {
         let formatter = DateFormatter()
         formatter.dateStyle = .medium
         formatter.timeStyle = .short
-        return "Retrace couldn't complete recovery at \(formatter.string(from: report.capturedAt)). New recordings may fail until storage is repaired."
+        return L10n.format("Retrace couldn't complete recovery at %@. New recordings may fail until storage is repaired.", formatter.string(from: report.capturedAt))
     }
 
     var body: some View {

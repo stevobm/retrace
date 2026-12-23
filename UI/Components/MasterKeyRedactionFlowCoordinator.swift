@@ -397,7 +397,7 @@ enum MasterKeyPromptUI {
         do {
             return try String(contentsOf: url, encoding: .utf8)
         } catch {
-            showRecoveryErrorAlert("Couldn't read the selected recovery file.")
+            showRecoveryErrorAlert(L10n.string("Couldn't read the selected recovery file."))
             return nil
         }
     }
@@ -410,27 +410,27 @@ private extension AppCoordinator.MissingMasterKeyRedactionState {
         switch context {
         case .startup:
             if phraseLevelRedactionEnabled {
-                paragraphs.append("Phrase redaction is enabled, but the Keychain copy of the master key is missing.")
+                paragraphs.append(L10n.string("Phrase redaction is enabled, but the Keychain copy of the master key is missing."))
             } else {
-                paragraphs.append("Retrace can't find the master key previously used for phrase redaction.")
+                paragraphs.append(L10n.string("Retrace can't find the master key previously used for phrase redaction."))
             }
         case .settings:
             if phraseLevelRedactionEnabled {
-                paragraphs.append("Keyword redaction is enabled, but the Keychain copy of the master key is missing.")
+                paragraphs.append(L10n.string("Keyword redaction is enabled, but the Keychain copy of the master key is missing."))
             } else {
-                paragraphs.append("Retrace can't find the master key previously used for keyword redaction.")
+                paragraphs.append(L10n.string("Retrace can't find the master key previously used for keyword redaction."))
             }
         }
 
         var impacts: [String] = []
         if hasProtectedRedactionData {
-            impacts.append("Previously redacted text can't be unlocked.")
+            impacts.append(L10n.string("Previously redacted text can't be unlocked."))
         }
         if hasPendingRedactionRewrites {
-            impacts.append("Pending redaction rewrites can't finish until the original key is recovered.")
+            impacts.append(L10n.string("Pending redaction rewrites can't finish until the original key is recovered."))
         }
         if phraseLevelRedactionEnabled {
-            impacts.append("New matching OCR text won't be protected until you recover or replace the key.")
+            impacts.append(L10n.string("New matching OCR text won't be protected until you recover or replace the key."))
         }
         if !impacts.isEmpty {
             paragraphs.append(impacts.map { "• \($0)" }.joined(separator: "\n"))
@@ -438,25 +438,25 @@ private extension AppCoordinator.MissingMasterKeyRedactionState {
 
         switch context {
         case .startup:
-            paragraphs.append("What would you like to do?")
+            paragraphs.append(L10n.string("What would you like to do?"))
         case .settings:
-            paragraphs.append("Recover the original key if you still have the recovery phrase. Only create a new key if you are willing to leave older protected data locked.")
+            paragraphs.append(L10n.string("Recover the original key if you still have the recovery phrase. Only create a new key if you are willing to leave older protected data locked."))
         }
 
         return paragraphs.joined(separator: "\n\n")
     }
 
     var freshKeyConfirmationMessage: String {
-        var lines = ["Creating a new master key will not restore access to data protected with the missing key."]
+        var lines = [L10n.string("Creating a new master key will not restore access to data protected with the missing key.")]
 
         if hasProtectedRedactionData {
-            lines.append("Previously redacted text in older recordings will stay locked.")
+            lines.append(L10n.string("Previously redacted text in older recordings will stay locked."))
         }
         if hasPendingRedactionRewrites {
-            lines.append("Pending redaction rewrites tied to the missing key will be marked failed and won't be retried.")
+            lines.append(L10n.string("Pending redaction rewrites tied to the missing key will be marked failed and won't be retried."))
         }
 
-        lines.append("Only choose this if you do not have the old recovery phrase.")
+        lines.append(L10n.string("Only choose this if you do not have the old recovery phrase."))
         return lines.joined(separator: "\n\n")
     }
 }

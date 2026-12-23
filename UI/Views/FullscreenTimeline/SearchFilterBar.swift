@@ -95,13 +95,13 @@ public struct SearchFilterBar: View {
                         if viewModel.retrievalMode == mode {
                             Label(retrievalLabel(mode), systemImage: "checkmark")
                         } else {
-                            Text(retrievalLabel(mode))
+                            Text(retrievalLabel(mode).l10nKey)
                         }
                     }
                     .disabled(mode == .semantic && !viewModel.coordinator.isSemanticSearchEnabled)
                 }
             } label: {
-                Text(retrievalLabel(viewModel.retrievalMode))
+                Text(retrievalLabel(viewModel.retrievalMode).l10nKey)
                     .font(.system(size: 12, weight: .medium))
             }
             .menuStyle(.borderlessButton)
@@ -1117,7 +1117,7 @@ private struct SearchOrderChip: View {
                 Image(systemName: selection.icon)
                     .font(.system(size: 11))
 
-                Text(selection.title)
+                Text(selection.title.l10nKey)
                     .font(.system(size: 11, weight: .medium))
                     .lineLimit(1)
 

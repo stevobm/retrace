@@ -118,7 +118,7 @@ extension SettingsView {
                                         Image(systemName: "arrow.clockwise")
                                             .font(.system(size: 10))
                                     }
-                                    Text(isRefreshingInPageURLTargets ? "Refreshing..." : "Refresh Browser List")
+                                    Text((isRefreshingInPageURLTargets ? "Refreshing..." : "Refresh Browser List").l10nKey)
                                         .font(.retraceCaption2)
                                 }
                                 .foregroundColor(.white.opacity(0.8))
@@ -250,7 +250,7 @@ extension SettingsView {
                         }
 
                         if let summary = inPageURLVerificationSummary {
-                            Text(summary)
+                            Text(summary.l10nKey)
                                 .font(.retraceCaption2)
                                 .foregroundColor(.retraceSecondary)
                         }
@@ -331,7 +331,7 @@ extension SettingsView {
                             Image(systemName: "checkmark.circle")
                                 .font(.system(size: 12))
                         }
-                        Text(isTesting ? "Testing..." : "Test")
+                        Text((isTesting ? "Testing..." : "Test").l10nKey)
                             .font(.retraceCaption2Bold)
                     }
                     .foregroundColor(.white)
@@ -363,7 +363,7 @@ extension SettingsView {
                             .font(.system(size: 12))
                             .foregroundColor(.retraceDanger)
                     }
-                    Text(inPageURLVerificationDescription(verificationState))
+                    Text(inPageURLVerificationDescription(verificationState).l10nKey)
                         .font(.retraceCaption2)
                         .foregroundColor(.retraceSecondary)
                 }

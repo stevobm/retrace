@@ -499,7 +499,7 @@ extension SettingsView {
                     //                 HStack(spacing: 8) {
                     //                     Image(systemName: "eye.slash.fill")
                     //                         .font(.system(size: 12))
-                    //                     Text(retentionExcludeHidden ? "Excluded" : "Not excluded")
+                    //                     Text((retentionExcludeHidden ? "Excluded" : "Not excluded").l10nKey)
                     //                         .font(.retraceCaptionMedium)
                     //                     Image(systemName: retentionExcludeHidden ? "checkmark" : "plus")
                     //                         .font(.system(size: 10, weight: .bold))

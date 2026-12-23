@@ -214,14 +214,15 @@ public struct MigrationPanel: View {
         return formatter.string(from: NSNumber(value: number)) ?? "\(number)"
     }
 
+    @MainActor
     private func formatDuration(_ seconds: TimeInterval) -> String {
         let hours = Int(seconds) / 3600
         let minutes = Int(seconds) / 60 % 60
 
         if hours > 0 {
-            return "\(hours)h \(minutes)m"
+            return L10n.format("%dh %dm", hours, minutes)
         } else {
-            return "\(minutes) minutes"
+            return L10n.format("%lld minutes", minutes)
         }
     }
 }

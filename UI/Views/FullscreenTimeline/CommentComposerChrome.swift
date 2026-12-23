@@ -87,7 +87,7 @@ struct CommentChromeHeader<Leading: View, Accessory: View>: View {
                 )
 
             VStack(alignment: .leading, spacing: 0) {
-                Text(title)
+                Text(title.l10nKey)
                     .font(.system(size: 16, weight: .semibold))
                     .foregroundColor(.retracePrimary)
             }
@@ -384,7 +384,7 @@ struct CommentChromeEditorSurface<Editor: View>: View {
             editor
 
             if textIsEmpty {
-                Text(placeholder)
+                Text(placeholder.l10nKey)
                     .font(.system(size: 12))
                     .foregroundColor(.retraceSecondary.opacity(0.75))
                     .padding(.horizontal, 14)

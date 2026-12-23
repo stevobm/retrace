@@ -41,9 +41,7 @@ struct SemanticSearchSettingsCard: View {
                 }
                 ModernToggleRow(
                     title: "Search by meaning",
-                    subtitle: "Find a moment by describing it, even when the exact words weren't on screen. "
-                        + "Runs entirely on this Mac and makes Relevance the default search order. "
-                        + "Downloads a \(model.textModelSizeMB) MB model once.",
+                    subtitle: L10n.format("Find a moment by describing it, even when the exact words weren't on screen. Runs entirely on this Mac and makes Relevance the default search order. Downloads a %lld MB model once.", model.textModelSizeMB),
                     isOn: Binding(get: { model.isEnabled }, set: { if $0 { model.requestActivation() } else { model.setEnabled(false) } }),
                     disabled: !model.canChangeSwitches || model.isRemovingIndex,
                     badge: "BETA"
@@ -51,10 +49,7 @@ struct SemanticSearchSettingsCard: View {
 
                 ModernToggleRow(
                     title: "Also index what screens look like",
-                    subtitle: "Finds a screen by what it showed (a chart, a photo, a video call) as well as by its "
-                        + "text. Screens with no readable text at all aren't indexed yet. "
-                        + "Downloads a \(model.imageModelSizeMB) MB image encoder once. Screenshots are indexed "
-                        + "only while on power, about ten times more slowly than text.",
+                    subtitle: L10n.format("Finds a screen by what it showed (a chart, a photo, a video call) as well as by its text. Screens with no readable text at all aren't indexed yet. Downloads a %lld MB image encoder once. Screenshots are indexed only while on power, about ten times more slowly than text.", model.imageModelSizeMB),
                     isOn: Binding(get: { model.isImagesEnabled }, set: { model.setImagesEnabled($0) }),
                     disabled: !model.canChangeSwitches || !model.isEnabled
                 )

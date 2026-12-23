@@ -230,7 +230,7 @@ final class SemanticSearchSettingsModel: ObservableObject {
     var dashboardPreparationHint: String? {
         guard isEnabled || downloading != nil || preparingReranker
                 || defaults.bool(forKey: SmarterSearchSettings.preparingKey) else { return nil }
-        if downloading != nil { return "Downloading · \(Int(downloadProgress * 100))%" }
+        if downloading != nil { return L10n.format("Downloading · %lld%%", Int(downloadProgress * 100)) }
         if preparingReranker { return "Preparing models" }
         if errorMessage != nil || status?.state == .failed { return "Needs attention" }
         if isPreparationPaused || status?.state == .paused { return "Paused" }
@@ -884,13 +884,14 @@ final class SemanticSearchSettingsModel: ObservableObject {
         guard isAvailableInBuild else { return "Not available in this build." }
         if let downloading {
             let size = downloading == .text ? textModelSizeMB : imageModelSizeMB
-            let name = downloading == .text ? "model" : "image encoder"
-            return "Downloading the \(name): \(Int(downloadProgress * 100))% of \(size) MB"
+            return downloading == .text
+                ? L10n.format("Downloading the model: %lld%% of %lld MB", Int(downloadProgress * 100), size)
+                : L10n.format("Downloading the image encoder: %lld%% of %lld MB", Int(downloadProgress * 100), size)
         }
         guard let status else { return nil }
         guard isEnabled else {
             return status.embeddedFrames > 0
-                ? "Off. \(status.embeddedFrames.formatted()) frames are indexed and kept."
+                ? L10n.format("Off. %lld frames are indexed and kept.", status.embeddedFrames)
                 : nil
         }
         let progress = Self.progressText(status)
@@ -903,13 +904,13 @@ final class SemanticSearchSettingsModel: ObservableObject {
         case .helperMissing:
             return "Not available in this build."
         case .indexing:
-            return "Indexing: \(progress)"
+            return L10n.format("Indexing: %@", progress)
         case .upToDate:
-            return "Up to date: \(progress)"
+            return L10n.format("Up to date: %@", progress)
         case .paused:
-            return "\(status.detail ?? "Paused"). \(progress)"
+            return L10n.format("%@. %@", L10n.string(status.detail ?? "Paused"), progress)
         case .failed:
-            return "Indexing stopped and will retry: \(status.detail ?? "unknown error")"
+            return L10n.format("Indexing stopped and will retry: %@", status.detail ?? L10n.string("unknown error"))
         }
     }
 

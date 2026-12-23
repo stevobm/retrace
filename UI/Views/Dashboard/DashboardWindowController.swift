@@ -622,13 +622,13 @@ struct DashboardContentView: View {
         let title: String
         switch selectedView {
         case .dashboard:
-            title = "Dashboard"
+            title = L10n.string("Dashboard")
         case .settings:
-            title = "Settings - \(currentSettingsTabTitle)"
+            title = L10n.format("Settings - %@", L10n.string(currentSettingsTabTitle))
         case .changelog:
-            title = "Changelog"
+            title = L10n.string("Changelog")
         case .monitor:
-            title = "System Monitor"
+            title = L10n.string("System Monitor")
         }
 
         DashboardWindowController.shared.updateWindowTitle(title)

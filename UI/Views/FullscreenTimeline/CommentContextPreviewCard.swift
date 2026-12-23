@@ -308,7 +308,7 @@ struct CommentContextPreviewCard<TagsContent: View, FooterContent: View>: View {
 
     private func previewTextStack(titleLineLimit: Int, showsSubtitle: Bool) -> some View {
         VStack(alignment: .leading, spacing: 3) {
-            Text(title)
+            Text(title.l10nKey)
                 .font(.system(size: 14, weight: .semibold))
                 .foregroundColor(.retracePrimary.opacity(0.97))
                 .lineLimit(titleLineLimit)

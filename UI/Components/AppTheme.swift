@@ -1552,7 +1552,7 @@ public struct RetraceMenuSearchField: View {
                 .font(.system(size: 12, weight: .medium))
                 .foregroundColor(.white.opacity(0.5))
 
-            TextField(placeholder, text: $text)
+            TextField(placeholder.l10nKey, text: $text)
                 .textFieldStyle(.plain)
                 .font(RetraceMenuStyle.font)
                 .foregroundColor(.white)

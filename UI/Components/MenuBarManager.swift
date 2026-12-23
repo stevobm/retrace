@@ -815,7 +815,7 @@ public class MenuBarManager: ObservableObject {
         containerView.addSubview(iconView)
 
         // Label
-        let label = NSTextField(labelWithString: "Recording")
+        let label = NSTextField(labelWithString: L10n.string("Recording"))
         label.frame = NSRect(x: 40, y: 5, width: 70, height: 20)
         label.font = NSFont.systemFont(ofSize: 13)
         label.textColor = .labelColor
@@ -1157,19 +1157,19 @@ public class MenuBarManager: ObservableObject {
         truncatedTitleLimit: Int = 30
     ) -> String {
         guard state.isBlurBypassedForConsent else {
-            return state.canDisableFaceBlur ? "Disable Face Blurring This Call" : "Face Blurring Enabled"
+            return state.canDisableFaceBlur ? L10n.string("Disable Face Blurring This Call") : L10n.string("Face Blurring Enabled")
         }
 
         let trimmedTitle = state.title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmedTitle.isEmpty else {
-            return "Blurring is disabled for this call"
+            return L10n.string("Blurring is disabled for this call")
         }
 
         let truncatedTitle = truncatedConferenceConsentCallTitle(
             trimmedTitle,
             limit: truncatedTitleLimit
         )
-        return "Blurring is disabled for '\(truncatedTitle)'"
+        return L10n.format("Blurring is disabled for '%@'", truncatedTitle)
     }
 
     static func truncatedConferenceConsentCallTitle(
@@ -1286,7 +1286,7 @@ public class MenuBarManager: ObservableObject {
 
         // Settings
         let settingsItem = NSMenuItem(
-            title: "Settings...",
+            title: L10n.string("Settings..."),
             action: #selector(openSettings),
             keyEquivalent: ","
         )
@@ -1296,7 +1296,7 @@ public class MenuBarManager: ObservableObject {
 
         // Check for updates
         let checkForUpdatesItem = NSMenuItem(
-            title: UpdaterManager.shared.isCheckingForUpdates ? "Checking..." : "Check for Updates...",
+            title: UpdaterManager.shared.isCheckingForUpdates ? L10n.string("Checking...") : L10n.string("Check for Updates..."),
             action: #selector(checkForUpdatesFromMenu),
             keyEquivalent: ""
         )
@@ -1306,7 +1306,7 @@ public class MenuBarManager: ObservableObject {
 
         // Changelog
         let changelogItem = NSMenuItem(
-            title: "Changelog",
+            title: L10n.string("Changelog"),
             action: #selector(openChangelog),
             keyEquivalent: ""
         )
@@ -1315,7 +1315,7 @@ public class MenuBarManager: ObservableObject {
 
         // Get Help
         let feedbackItem = NSMenuItem(
-            title: "Get Help...",
+            title: L10n.string("Get Help..."),
             action: #selector(openFeedback),
             keyEquivalent: ""
         )
@@ -1349,7 +1349,7 @@ public class MenuBarManager: ObservableObject {
 
         // Quit
         let quitItem = NSMenuItem(
-            title: "Quit Retrace",
+            title: L10n.string("Quit Retrace"),
             action: #selector(quit),
             keyEquivalent: "q"
         )
@@ -1792,8 +1792,8 @@ public class MenuBarManager: ObservableObject {
         // Read status directly from thread-safe holder - no actor hop needed
         let status = coordinator.statusHolder.status
         statusItem?.button?.toolTip = status.isInterrupted
-            ? "Recording interrupted, retrying automatically"
-            : (status.isRunning ? "Recording" : "Recording off")
+            ? L10n.string("Recording interrupted, retrying automatically")
+            : (status.isRunning ? L10n.string("Recording") : L10n.string("Recording off"))
         if status.isRunning {
             isPausedByUser = false
             if scheduledResumeDate != nil {

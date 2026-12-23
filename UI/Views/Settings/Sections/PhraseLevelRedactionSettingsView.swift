@@ -59,8 +59,8 @@ extension SettingsView {
                     ModernToggleRow(
                         title: "Redact on Keyword",
                         subtitle: phraseLevelRedactionModeRaw == PhraseRedactionMode.permanent.rawValue
-                            ? "Remove matching text and pixels without retaining a recoverable copy"
-                            : (hasMasterKeyInKeychain ? "Scramble matches using your master key" : "Requires a master key in Keychain"),
+                            ? L10n.string("Remove matching text and pixels without retaining a recoverable copy")
+                            : (hasMasterKeyInKeychain ? L10n.string("Scramble matches using your master key") : L10n.string("Requires a master key in Keychain")),
                         isOn: phraseLevelRedactionBinding
                     )
 
